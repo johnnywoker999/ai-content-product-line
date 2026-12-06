@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 內容產業產品線 — 規劃解析、PRD 與商業計畫</title>
+<meta name="description" content="以影視美學規範與合規能力為核心的 AI 內容產品線：17 條產品線的優先序、Studio Kit PRD、三年商業計畫。">
+<!--
+  VISUAL SYSTEM — "Dossier"
+  canvas      #08090a / #0a0b0c, panels rgba(255,255,255,.022)
+  text        #f5f6f7 / #b6bbc4 / #868c96 / #5f646d
+  accent      #7c78ff  (only for active, key figures, P0)
+  data        P0 #7c78ff · P1 #5f8f75 · P2 #6b707a · warn #c8a25a
+  type        Inter (cv01,ss03) + Noto Sans TC · mono JetBrains Mono
+  scale       11 12 13 14 16 18 22 28 34 44 64 (clamp at display sizes)
+  layout      fixed rail 264px >1080px · content 1120px · 8px rhythm · hairlines
+  headers     mono index + h2 + one-line lede + hairline
+  motion      cubic-bezier(.2,.7,.2,1) 220ms, opacity + 8px translate, gated on html.js
+-->
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090a; --bg2:#0a0b0c;
+  --panel:rgba(255,255,255,.022); --panel2:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.078); --line-soft:rgba(255,255,255,.04);
+  --t1:#f5f6f7; --t2:#b6bbc4; --t3:#868c96; --t4:#5f646d;
+  --accent:#7c78ff; --accent2:#9c99ff; --accent-bg:rgba(124,120,255,.1);
+  --ok:#6fa07c; --warn:#c8a25a;
+  --p0:#7c78ff; --p1:#5f8f75; --p2:#767b85;
+  --sans:'Inter','Noto Sans TC',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --rail:264px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--t1);font-family:var(--sans);
+  font-size:15px;line-height:1.7;font-weight:400;
+  font-feature-settings:'cv01','ss03';
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:0;
+}
+::selection{background:rgba(124,120,255,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-weight:510;letter-spacing:-.02em;line-height:1.18;text-wrap:balance}
+p{text-wrap:pretty}
+strong{font-weight:590;color:var(--t1)}
+em{font-style:normal;color:var(--t2)}
+
+/* ---------- shell ---------- */
+.rail{
+  position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:40;
+  border-right:1px solid var(--line);background:rgba(8,9,10,.92);backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;padding:26px 0 18px;
+}
+.rail-brand{padding:0 22px 22px;border-bottom:1px solid var(--line-soft)}
+.brand-mark{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:590;letter-spacing:.14em;text-transform:uppercase}
+.brand-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px rgba(124,120,255,.16)}
+.rail-brand p{margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--t3)}
+.rail-nav{flex:1;overflow-y:auto;padding:16px 10px}
+.rail-group{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--t4);padding:16px 12px 8px}
+.rail-nav a{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:baseline;
+  padding:7px 12px;border-radius:6px;font-size:13.2px;color:var(--t3);transition:color .16s,background .16s}
+.rail-nav a .n{font-family:var(--mono);font-size:10.5px;color:var(--t4);transition:color .16s}
+.rail-nav a:hover{color:var(--t1);background:rgba(255,255,255,.03)}
+.rail-nav a.on{color:var(--t1);background:rgba(255,255,255,.045)}
+.rail-nav a.on .n{color:var(--accent)}
+.rail-foot{padding:14px 22px 0;border-top:1px solid var(--line-soft);font-size:11px;color:var(--t4);font-family:var(--mono);line-height:1.7}
+
+.main{margin-left:var(--rail)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 52px}
+.progress{position:fixed;top:0;left:var(--rail);right:0;height:2px;z-index:50;background:transparent}
+.progress i{display:block;height:100%;width:0;background:var(--accent);opacity:.85}
+
+/* ---------- mobile nav ---------- */
+.mnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;
+  background:rgba(10,11,12,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  padding:0 8px calc(env(safe-area-inset-bottom,0px))}
+.mnav-scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 4px}
+.mnav-scroll::-webkit-scrollbar{display:none}
+.mnav a{flex:0 0 auto;padding:9px 11px;border-radius:6px;font-size:12.5px;color:var(--t3);white-space:nowrap}
+.mnav a.on{color:var(--t1);background:rgba(255,255,255,.06)}
+.mnav a b{font-family:var(--mono);font-size:10px;color:var(--t4);font-weight:400;margin-right:5px}
+.mnav a.on b{color:var(--accent)}
+
+/* ---------- typography blocks ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t4)}
+.lede{font-size:17px;line-height:1.72;color:var(--t2);max-width:64ch}
+.small{font-size:13px;color:var(--t3);line-height:1.7}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.accent{color:var(--accent2)}
+
+section{padding:84px 0;border-top:1px solid var(--line);scroll-margin-top:8px}
+section:first-of-type{border-top:0}
+.sec-head{display:grid;grid-template-columns:56px 1fr;gap:20px;margin-bottom:40px}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--t4);padding-top:10px;letter-spacing:.1em}
+.sec-head h2{font-size:clamp(25px,3.1vw,34px);letter-spacing:-.026em}
+.sec-head .lede{margin-top:14px;font-size:15.5px}
+.sub{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin:44px 0 14px}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 64px}
+.hero-top{display:flex;justify-content:space-between;gap:24px;align-items:baseline;flex-wrap:wrap}
+.hero h1{font-size:clamp(32px,4.9vw,54px);line-height:1.14;letter-spacing:-.032em;font-weight:510;margin:26px 0 0;max-width:20ch}
+.hero h1 span{color:#9aa1ab}
+.hero .lede{margin-top:22px;font-size:17px;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:0;margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-meta div{padding:18px 26px 18px 0;margin-right:26px;border-right:1px solid var(--line-soft);flex:1 1 160px;min-width:140px}
+.hero-meta div:last-child{border-right:0}
+.hero-meta b{display:block;font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:-.02em}
+.hero-meta span{display:block;font-size:11.5px;color:var(--t4);margin-top:6px;letter-spacing:.02em}
+
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:1px solid var(--line)}
+.axis{padding:26px 26px 26px 0;border-right:1px solid var(--line-soft)}
+.axis:last-child{border-right:0;padding-right:0}
+.axis .k{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.axis h3{font-size:17px;margin:10px 0 8px;font-weight:510}
+.axis p{font-size:13.5px;color:var(--t3);line-height:1.75}
+
+/* ---------- cards & grids ---------- */
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;transition:border-color .2s,background .2s}
+.card:hover{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.032)}
+.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)}
+.card h3{font-size:16px;margin:10px 0 8px}
+.card p{font-size:13.5px;color:#9aa1ab;line-height:1.75}
+.card .big{font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.02em;margin:14px 0 2px}
+.card .big small{font-size:12px;color:var(--t4);margin-left:5px;letter-spacing:0}
+
+.note{border:1px solid var(--line);border-left:2px solid var(--accent);background:rgba(124,120,255,.045);
+  border-radius:0 8px 8px 0;padding:18px 20px;font-size:13.8px;color:var(--t2);line-height:1.8}
+.note.warn{border-left-color:var(--warn);background:rgba(200,162,90,.05)}
+.note b{color:var(--t1)}
+
+ul.plain{list-style:none}
+ul.plain li{position:relative;padding-left:16px;font-size:13.8px;color:var(--t2);line-height:1.8;margin:4px 0}
+ul.plain li::before{content:'';position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--t4)}
+
+/* ---------- tables ---------- */
+.twrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.2px}
+thead th{position:sticky;top:0;background:#0d0e0f;text-align:left;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--t4);font-weight:400;padding:12px 14px;
+  border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line-soft);color:var(--t2);vertical-align:top;line-height:1.65}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+td.name{color:var(--t1);font-weight:450;min-width:180px}
+td.mono{white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{background:rgba(255,255,255,.03);color:var(--t1);font-weight:510}
+.scroll-hint{display:none;font-size:11.5px;color:var(--t4);margin-top:8px;font-family:var(--mono)}
+
+/* ---------- tags ---------- */
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11px;
+  border:1px solid var(--line);color:var(--t3);white-space:nowrap;font-family:var(--mono)}
+.tag.p0{color:#b9b6ff;border-color:rgba(124,120,255,.4);background:rgba(124,120,255,.12)}
+.tag.p1{color:#9cc7ad;border-color:rgba(111,160,124,.35);background:rgba(111,160,124,.1)}
+.tag.p2{color:#9aa0a9;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.tag.warn{color:#dcc08c;border-color:rgba(200,162,90,.35);background:rgba(200,162,90,.1)}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+
+/* ---------- filter chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.2px;color:var(--t3);
+  transition:.15s;font-weight:450}
+.chip:hover{color:var(--t1);border-color:rgba(255,255,255,.18)}
+.chip.on{background:var(--t1);color:#0a0b0c;border-color:var(--t1);font-weight:510}
+
+/* ---------- scatter ---------- */
+.map{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px 22px 16px;position:relative}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.plot{position:relative;height:360px;margin:18px 0 10px 26px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plot .q{position:absolute;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--t4);text-transform:uppercase;white-space:nowrap}
+.plot .qx,.plot .qy{position:absolute;background-image:linear-gradient(to right,rgba(255,255,255,.09) 50%,transparent 0);background-size:8px 1px;background-repeat:repeat-x}
+.plot .qx{left:0;right:0;top:50%;height:1px}
+.plot .qy{top:0;bottom:0;left:50%;width:1px;background-image:linear-gradient(to bottom,rgba(255,255,255,.09) 50%,transparent 0);background-size:1px 8px}
+.pt{position:absolute;transform:translate(-50%,50%);width:14px;height:14px;border-radius:50%;
+  border:1px solid rgba(0,0,0,.5);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pt:hover,.pt:focus{transform:translate(-50%,50%) scale(1.45);box-shadow:0 0 0 5px rgba(255,255,255,.07);outline:none;z-index:5}
+.pt.p0{background:var(--p0)} .pt.p1{background:var(--p1)} .pt.p2{background:var(--p2)}
+.map-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--t4);font-family:var(--mono)}
+.map-cap{margin-top:10px;min-height:20px;font-size:12.5px;color:var(--t2)}
+.map-cap b{color:var(--t1);font-weight:510}
+.axis-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)}
+.axis-label.y{position:absolute;left:-26px;top:50%;transform:rotate(-90deg) translateX(-50%);transform-origin:center;white-space:nowrap}
+
+/* ---------- charts ---------- */
+.chart{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--t4);font-family:var(--mono);margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+.mix{display:grid;gap:0}
+.mix-row{display:grid;grid-template-columns:150px 1fr 62px;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.mix-row:last-child{border-bottom:0}
+.mix-row .lbl{font-size:12.8px;color:var(--t2)}
+.mix-row .bar{height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.mix-row .bar i{display:block;height:100%;background:var(--accent);border-radius:3px;opacity:.75}
+.mix-row .val{font-family:var(--mono);font-size:12px;color:var(--t3);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- timeline ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tier{padding:24px 22px;border-right:1px solid var(--line);background:var(--panel)}
+.tier:last-child{border-right:0}
+.tier .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.tier h3{font-size:15.5px;margin:10px 0 4px}
+.tier .when{font-family:var(--mono);font-size:11px;color:var(--t4)}
+.tier ul{margin-top:16px;list-style:none}
+.tier li{font-size:13px;color:var(--t2);padding:7px 0;border-top:1px solid var(--line-soft);display:flex;gap:8px}
+.tier li .m{color:var(--t4);font-family:var(--mono);font-size:10.5px;flex:0 0 16px;padding-top:3px}
+
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line);margin-top:18px}
+.step{padding:16px 14px 0 0;position:relative}
+.step .k{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em}
+.step p{font-size:12.5px;color:var(--t2);margin-top:6px;line-height:1.6}
+
+/* ---------- details ---------- */
+details{border-bottom:1px solid var(--line)}
+details summary{display:flex;gap:14px;align-items:baseline;padding:18px 0;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary .id{font-family:var(--mono);font-size:11px;color:var(--t4);flex:0 0 30px;padding-top:2px}
+details summary .t{font-size:15px;font-weight:510;color:var(--t1)}
+details summary .c{font-size:12px;color:var(--t4);margin-left:auto;font-family:var(--mono);white-space:nowrap}
+details summary .c::after{content:'＋';margin-left:10px;color:var(--t4)}
+details[open] summary .c::after{content:'−'}
+details .body{padding:0 0 24px 44px}
+details .body > p{font-size:13.5px;color:var(--t3);margin-bottom:14px;max-width:70ch}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{padding:20px;border-right:1px solid var(--line);background:var(--panel)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.02em}
+.kpi span{display:block;font-size:11.5px;color:var(--t4);margin-top:6px;line-height:1.5}
+
+footer{border-top:1px solid var(--line);padding:44px 0 72px;margin-top:20px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--t4)}
+.foot-grid .mono{line-height:1.9}
+
+/* ---------- editorial line rows ---------- */
+.line-row{display:grid;grid-template-columns:52px 1fr 156px;gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+.line-row:last-child{border-bottom:1px solid var(--line)}
+.lr-id{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:5px;letter-spacing:.06em}
+.lr-body h3{font-size:16px;margin-bottom:10px}
+.lr-body p{font-size:13.6px;color:var(--t2);line-height:1.85;margin-bottom:8px;max-width:72ch}
+.lr-body p b{color:var(--t1);font-weight:510}
+.lr-body p.sub2{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);margin:14px 0 6px}
+.lr-body p.bound{color:#d8bd8e;font-size:12.6px;border-left:1px solid rgba(200,162,90,.45);padding-left:12px;margin:6px 0 10px}
+.lr-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-top:2px}
+
+/* ---------- combos ---------- */
+.combo{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.combo-row{display:grid;grid-template-columns:44px 1.7fr 1fr 108px;gap:18px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line-soft);transition:background .16s}
+.combo-row:last-child{border-bottom:0}
+.combo-row:hover{background:rgba(255,255,255,.022)}
+.cl{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.combo-row b{display:block;font-size:14px;font-weight:510;color:var(--t1)}
+.combo-row span{display:block;font-size:12.4px;color:var(--t3);margin-top:3px;line-height:1.6}
+.cs{font-size:12.4px;color:var(--t3)}
+
+/* ---------- rules ---------- */
+.rules{border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:44px 1fr 96px;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.rn{font-family:var(--mono);font-size:11px;color:var(--t4)}
+.rule b{font-size:14.5px;font-weight:510}
+.rule p{font-size:13.2px;color:var(--t3);margin-top:5px;line-height:1.7;max-width:76ch}
+.rw{font-family:var(--mono);font-size:10.5px;color:var(--t4);text-align:right;letter-spacing:.06em}
+
+/* ---------- compare ---------- */
+.compare td{padding:16px;font-size:13.4px}
+.compare td:first-child{color:var(--t4)}
+.compare .win{color:var(--t1);background:rgba(124,120,255,.055)}
+.compare .win::before{content:'＋';color:var(--accent);margin-right:9px;font-family:var(--mono);font-size:11px}
+
+/* ---------- doc strip ---------- */
+.doc-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.doc-strip div{padding:15px 18px;border-right:1px solid var(--line)}
+.doc-strip div:last-child{border-right:0}
+.doc-strip span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)}
+.doc-strip b{display:block;font-size:13.5px;font-weight:510;margin-top:6px;color:var(--t1)}
+
+/* ---------- stack ---------- */
+.stack{border-left:1px solid var(--line);margin-top:22px}
+.stack-row{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:11px 0 11px 20px;border-bottom:1px solid var(--line-soft);position:relative}
+.stack-row::before{content:'';position:absolute;left:-3.5px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent)}
+.sd{font-size:13.4px;color:var(--t2)}
+
+/* ---------- price cards ---------- */
+.card.price .big{margin-top:14px}
+.card.price h3{font-size:14.5px}
+.pmeta{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:10.5px;color:var(--t4)}
+
+/* ---------- open questions ---------- */
+.qa{border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+.q span{font-family:var(--mono);font-size:11px;color:var(--warn);letter-spacing:.06em}
+.q p{font-size:13.6px;color:var(--t2);line-height:1.8;max-width:82ch}
+.q b{color:var(--t1);font-weight:510}
+
+/* ---------- finance mini table ---------- */
+.fin{display:grid;grid-template-columns:1.25fr .8fr .8fr .8fr;margin-top:14px;border-top:1px solid var(--line)}
+.fin>div{padding:9px 4px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:12.2px;color:var(--t2);font-variant-numeric:tabular-nums}
+.fin .fh{font-size:10px;letter-spacing:.1em;color:var(--t4);text-transform:uppercase;padding-bottom:8px}
+.fin .fl{font-family:var(--sans);font-size:12.6px;color:var(--t3)}
+.fin .n{text-align:right}
+.fin .strong{color:var(--t1);font-weight:500;background:rgba(255,255,255,.025)}
+
+/* ---------- reveal ---------- */
+html.js .rv{opacity:0;transform:translateY(8px)}
+html.js .rv.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  .wrap{padding:0 34px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(1),.kpi:nth-child(2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:1079px){
+  .rail{display:none}
+  .main{margin-left:0}
+  .progress{left:0}
+  .mnav{display:block}
+  body{padding-bottom:64px}
+  section{padding:60px 0}
+  .hero{padding:64px 0 40px}
+  .line-row{grid-template-columns:36px 1fr;gap:14px}
+  .lr-meta{grid-column:2;flex-direction:row;flex-wrap:wrap;margin-top:10px}
+  .combo-row{grid-template-columns:30px 1fr;gap:6px 12px;align-items:start}
+  .combo-row > .cs{grid-column:2;color:var(--t4);font-size:11.5px}
+  .combo-row > div:last-child{grid-column:2}
+  .rule{grid-template-columns:32px 1fr;gap:12px}
+  .rw{grid-column:2;text-align:left;margin-top:5px}
+  .doc-strip{grid-template-columns:1fr 1fr}
+  .doc-strip div{border-bottom:1px solid var(--line)}
+  .doc-strip div:nth-child(2n){border-right:0}
+  .doc-strip div:nth-child(3),.doc-strip div:nth-child(4){border-bottom:0}
+  .stack-row{grid-template-columns:1fr;gap:4px}
+  .compare td{padding:13px;font-size:12.8px}
+  .sec-head{grid-template-columns:1fr;gap:8px}
+  .sec-num{padding-top:0}
+  .axes{grid-template-columns:1fr}
+  .axis{border-right:0;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+  .axis:last-child{border-bottom:0}
+  .tiers{grid-template-columns:1fr}
+  .tier{border-right:0;border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{padding-bottom:16px}
+  .g3{grid-template-columns:1fr}
+  .hero h1{max-width:100%}
+  .scroll-hint{display:block}
+  .twrap table{min-width:820px}
+  .plot{height:300px}
+}
+@media(max-width:700px){
+  .wrap{padding:0 18px}
+  .twrap table{min-width:820px}
+  .twrap.keep table{min-width:620px}
+  #matrix,#scoreTbl,#priceTbl,.ms table,.epics table{min-width:0}
+  #matrix th:nth-child(2),#matrix td:nth-child(2),
+  #matrix th:nth-child(3),#matrix td:nth-child(3),
+  #matrix th:nth-child(6),#matrix td:nth-child(6){display:none}
+  #scoreTbl th:nth-child(3),#scoreTbl td:nth-child(3),
+  #scoreTbl th:nth-child(4),#scoreTbl td:nth-child(4),
+  #scoreTbl th:nth-child(5),#scoreTbl td:nth-child(5),
+  #scoreTbl th:nth-child(6),#scoreTbl td:nth-child(6),
+  #scoreTbl th:nth-child(7),#scoreTbl td:nth-child(7),
+  #scoreTbl th:nth-child(8),#scoreTbl td:nth-child(8),
+  #scoreTbl th:nth-child(11),#scoreTbl td:nth-child(11){display:none}
+  #priceTbl th:nth-child(2),#priceTbl td:nth-child(2),
+  #priceTbl th:nth-child(5),#priceTbl td:nth-child(5){display:none}
+  .ms th:nth-child(2),.ms td:nth-child(2){display:none}
+  .epics th:nth-child(3),.epics td:nth-child(3){display:none}
+  .g2{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .kpi{border-right:0;border-bottom:1px solid var(--line)}
+  .hero-meta div{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--line-soft);padding:12px 0;margin:0}
+  .hero-meta div:last-child{border-bottom:0}
+  .mix-row{grid-template-columns:110px 1fr 54px;gap:10px}
+  .plot{height:260px}
+  .map,.chart{padding:16px}
+  details .body{padding-left:0}
+  details summary .c{display:none}
+  .steps{grid-template-columns:1fr}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--t1:#111;--t2:#222;--t3:#444;--t4:#666;--line:#d5d5d5;--line-soft:#e8e8e8;--panel:#fff;--panel2:#f5f5f5}
+  body{background:#fff;color:#111;font-size:10.5pt;padding:0}
+  .rail,.mnav,.progress{display:none!important}
+  .main{margin:0}
+  .wrap{max-width:none;padding:0}
+  section{padding:18pt 0;break-inside:avoid}
+  html.js .rv{opacity:1!important;transform:none!important}
+  .card,.twrap,.chart,.map,.tiers,.kpis{break-inside:avoid;border-color:#ccc}
+  .card p{color:#333}
+  .hero h1 span{color:#555}
+  .card .k,.tag{color:#555}
+  thead th{background:#f2f2f2;color:#333}
+  a{color:#111}
+}
+</style>
+<script>window.DATA = 
+{
+ "rows": [
+  {
+   "name": "視覺風格規範、前置自查工具",
+   "cat": "配套風控",
+   "s": [
+    5,
+    5,
+    5,
+    4,
+    4
+   ],
+   "score": 4.7,
+   "rank": 1,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "劇組 B 端生產工具包",
+   "cat": "精品影視開發",
+   "s": [
+    4,
+    5,
+    5,
+    4,
+    5
+   ],
+   "score": 4.55,
+   "rank": 2,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "顧問陪跑包",
+   "cat": "課程＆陪跑",
+   "s": [
+    4,
+    5,
+    4,
+    4,
+    4
+   ],
+   "score": 4.2,
+   "rank": 3,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "專業進階班",
+   "cat": "課程＆陪跑",
+   "s": [
+    4,
+    5,
+    3,
+    4,
+    4
+   ],
+   "score": 4.0,
+   "rank": 4,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "公開入門引流課程",
+   "cat": "課程＆陪跑",
+   "s": [
+    5,
+    3,
+    2,
+    5,
+    4
+   ],
+   "score": 3.85,
+   "rank": 5,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "IP 衍生自動化內容",
+   "cat": "IP 生態",
+   "s": [
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "score": 3.8,
+   "rank": 6,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "IP 周邊自動化開發",
+   "cat": "IP 生態",
+   "s": [
+    4,
+    3,
+    2,
+    5,
+    4
+   ],
+   "score": 3.55,
+   "rank": 7,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "數位人直播系統＋代營運",
+   "cat": "數位人＆直播",
+   "s": [
+    4,
+    4,
+    3,
+    3,
+    3
+   ],
+   "score": 3.5,
+   "rank": 8,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "原創虛擬人物 IP 營運",
+   "cat": "IP 生態",
+   "s": [
+    2,
+    4,
+    5,
+    3,
+    4
+   ],
+   "score": 3.45,
+   "rank": 9,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "數位分身授權、動作庫定製",
+   "cat": "數位人＆直播",
+   "s": [
+    3,
+    4,
+    5,
+    2,
+    3
+   ],
+   "score": 3.45,
+   "rank": 10,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "品牌商業內容代工",
+   "cat": "垂直生活應用",
+   "s": [
+    4,
+    3,
+    2,
+    4,
+    4
+   ],
+   "score": 3.4,
+   "rank": 11,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "海外選題／在地化／多語代工",
+   "cat": "出海專線",
+   "s": [
+    3,
+    4,
+    3,
+    3,
+    3
+   ],
+   "score": 3.2,
+   "rank": 12,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "萌寵配套 AI 服務",
+   "cat": "垂直生活應用",
+   "s": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "score": 3.0,
+   "rank": 13,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "命理輔助工具、民俗內容",
+   "cat": "垂直生活應用",
+   "s": [
+    3,
+    4,
+    2,
+    4,
+    2
+   ],
+   "score": 3.0,
+   "rank": 14,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "人格對話套件、互動劇本包",
+   "cat": "機器人＆機器寵物",
+   "s": [
+    1,
+    5,
+    4,
+    2,
+    4
+   ],
+   "score": 3.0,
+   "rank": 15,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "合規 AI 精品短劇、連續影集",
+   "cat": "精品影視開發",
+   "s": [
+    2,
+    3,
+    4,
+    2,
+    3
+   ],
+   "score": 2.75,
+   "rank": 16,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "互動影游／VR 沉浸劇、文旅虛擬劇",
+   "cat": "精品影視開發",
+   "s": [
+    1,
+    3,
+    4,
+    1,
+    3
+   ],
+   "score": 2.3,
+   "rank": 17,
+   "tier": "P2",
+   "start": "M10+"
+  }
+ ],
+ "months": [
+  {
+   "m": 1,
+   "y": 1,
+   "rev": 0,
+   "rev_by": {
+    "tool": 0,
+    "audit": 0,
+    "drama": 0,
+    "ipasset": 0,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 0,
+   "opex": 480000,
+   "ebitda": -480000
+  },
+  {
+   "m": 2,
+   "y": 1,
+   "rev": 279800,
+   "rev_by": {
+    "tool": 9800,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 32400,
+   "opex": 502384,
+   "ebitda": -254984
+  },
+  {
+   "m": 3,
+   "y": 1,
+   "rev": 424800,
+   "rev_by": {
+    "tool": 9800,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 55000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 39000,
+   "opex": 513984,
+   "ebitda": -128184
+  },
+  {
+   "m": 4,
+   "y": 1,
+   "rev": 344600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 55000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 39000,
+   "opex": 507568,
+   "ebitda": -201968
+  },
+  {
+   "m": 5,
+   "y": 1,
+   "rev": 1184600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 180000,
+    "drama": 750000,
+    "ipasset": 90000,
+    "avatar": 55000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 129000,
+   "opex": 574768,
+   "ebitda": 480832
+  },
+  {
+   "m": 6,
+   "y": 1,
+   "rev": 745400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 336000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 45600,
+   "opex": 539632,
+   "ebitda": 160168
+  },
+  {
+   "m": 7,
+   "y": 1,
+   "rev": 499400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 110000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 45600,
+   "opex": 519952,
+   "ebitda": -66152
+  },
+  {
+   "m": 8,
+   "y": 1,
+   "rev": 1169200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 180000,
+    "drama": 750000,
+    "ipasset": 90000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 135600,
+   "opex": 573536,
+   "ebitda": 460064
+  },
+  {
+   "m": 9,
+   "y": 1,
+   "rev": 564200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 165000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 52200,
+   "opex": 525136,
+   "ebitda": -13136
+  },
+  {
+   "m": 10,
+   "y": 1,
+   "rev": 484000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 165000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 52200,
+   "opex": 518720,
+   "ebitda": -86920
+  },
+  {
+   "m": 11,
+   "y": 1,
+   "rev": 1715000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 180000,
+    "drama": 750000,
+    "ipasset": 90000,
+    "avatar": 220000,
+    "course1": 90000,
+    "course2": 336000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 148800,
+   "opex": 617200,
+   "ebitda": 949000
+  },
+  {
+   "m": 12,
+   "y": 1,
+   "rev": 638800,
+   "rev_by": {
+    "tool": 58800,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 220000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 58800,
+   "opex": 531104,
+   "ebitda": 48896
+  },
+  {
+   "m": 13,
+   "y": 2,
+   "rev": 660000,
+   "rev_by": {
+    "tool": 0,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 79200,
+   "opex": 727800,
+   "ebitda": -147000
+  },
+  {
+   "m": 14,
+   "y": 2,
+   "rev": 689400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 79200,
+   "opex": 730152,
+   "ebitda": -119952
+  },
+  {
+   "m": 15,
+   "y": 2,
+   "rev": 2407400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 110000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 272400,
+   "opex": 867592,
+   "ebitda": 1267408
+  },
+  {
+   "m": 16,
+   "y": 2,
+   "rev": 1239000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 92400,
+   "opex": 774120,
+   "ebitda": 372480
+  },
+  {
+   "m": 17,
+   "y": 2,
+   "rev": 819000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 92400,
+   "opex": 740520,
+   "ebitda": -13920
+  },
+  {
+   "m": 18,
+   "y": 2,
+   "rev": 2816400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 220000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 250000,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 285600,
+   "opex": 900312,
+   "ebitda": 1630488
+  },
+  {
+   "m": 19,
+   "y": 2,
+   "rev": 1338400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 380000,
+    "pet": 120000
+   },
+   "cogs": 151200,
+   "opex": 782072,
+   "ebitda": 405128
+  },
+  {
+   "m": 20,
+   "y": 2,
+   "rev": 1398000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 105600,
+   "opex": 786840,
+   "ebitda": 505560
+  },
+  {
+   "m": 21,
+   "y": 2,
+   "rev": 2751000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 385000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 305400,
+   "opex": 895080,
+   "ebitda": 1550520
+  },
+  {
+   "m": 22,
+   "y": 2,
+   "rev": 1172400,
+   "rev_by": {
+    "tool": 127400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 385000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 125400,
+   "opex": 768792,
+   "ebitda": 278208
+  },
+  {
+   "m": 23,
+   "y": 2,
+   "rev": 1662400,
+   "rev_by": {
+    "tool": 127400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 495000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 380000,
+    "pet": 120000
+   },
+   "cogs": 184200,
+   "opex": 807992,
+   "ebitda": 670208
+  },
+  {
+   "m": 24,
+   "y": 2,
+   "rev": 3589800,
+   "rev_by": {
+    "tool": 156800,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 495000,
+    "course1": 108000,
+    "course2": 420000,
+    "license": 250000,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 318600,
+   "opex": 962184,
+   "ebitda": 2309016
+  },
+  {
+   "m": 25,
+   "y": 3,
+   "rev": 870000,
+   "rev_by": {
+    "tool": 0,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 104400,
+   "opex": 939600,
+   "ebitda": -174000
+  },
+  {
+   "m": 26,
+   "y": 3,
+   "rev": 3139600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 374400,
+   "opex": 1121168,
+   "ebitda": 1644032
+  },
+  {
+   "m": 27,
+   "y": 3,
+   "rev": 2367600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 110000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 500000,
+    "overseas": 760000,
+    "pet": 240000
+   },
+   "cogs": 208800,
+   "opex": 1059408,
+   "ebitda": 1099392
+  },
+  {
+   "m": 28,
+   "y": 3,
+   "rev": 1439200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 117600,
+   "opex": 985136,
+   "ebitda": 336464
+  },
+  {
+   "m": 29,
+   "y": 3,
+   "rev": 3269200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 387600,
+   "opex": 1131536,
+   "ebitda": 1750064
+  },
+  {
+   "m": 30,
+   "y": 3,
+   "rev": 1256800,
+   "rev_by": {
+    "tool": 58800,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 220000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 130800,
+   "opex": 970544,
+   "ebitda": 155456
+  },
+  {
+   "m": 31,
+   "y": 3,
+   "rev": 1908800,
+   "rev_by": {
+    "tool": 58800,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 760000,
+    "pet": 240000
+   },
+   "cogs": 222000,
+   "opex": 1022704,
+   "ebitda": 664096
+  },
+  {
+   "m": 32,
+   "y": 3,
+   "rev": 3838400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 400800,
+   "opex": 1177072,
+   "ebitda": 2260528
+  },
+  {
+   "m": 33,
+   "y": 3,
+   "rev": 1831400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 275000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 500000,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 137400,
+   "opex": 1016512,
+   "ebitda": 677488
+  },
+  {
+   "m": 34,
+   "y": 3,
+   "rev": 1243000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 275000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 137400,
+   "opex": 969440,
+   "ebitda": 136160
+  },
+  {
+   "m": 35,
+   "y": 3,
+   "rev": 4363000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 385000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 760000,
+    "pet": 240000
+   },
+   "cogs": 511800,
+   "opex": 1219040,
+   "ebitda": 2632160
+  },
+  {
+   "m": 36,
+   "y": 3,
+   "rev": 1890800,
+   "rev_by": {
+    "tool": 107800,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 385000,
+    "course1": 108000,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 150600,
+   "opex": 1021264,
+   "ebitda": 718936
+  }
+ ],
+ "years": {
+  "1": {
+   "rev": 8049800,
+   "cogs": 778200,
+   "opex": 6403984,
+   "ebitda": 867616,
+   "gm": 90.3,
+   "ebitda_margin": 10.8
+  },
+  "2": {
+   "rev": 20543200,
+   "cogs": 2091600,
+   "opex": 9743456,
+   "ebitda": 8708144,
+   "gm": 89.8,
+   "ebitda_margin": 42.4
+  },
+  "3": {
+   "rev": 27417800,
+   "cogs": 2883600,
+   "opex": 12633424,
+   "ebitda": 11900776,
+   "gm": 89.5,
+   "ebitda_margin": 43.4
+  }
+ },
+ "price": {
+  "tool": 9800,
+  "audit": 180000,
+  "drama": 750000,
+  "ipasset": 45000,
+  "avatar": 55000,
+  "course1": 3600,
+  "course2": 28000,
+  "license": 250000,
+  "overseas": 380000,
+  "pet": 60000
+ },
+ "cost": {
+  "headcount": {
+   "1": 5,
+   "2": 8,
+   "3": 11
+  },
+  "salary": 65000,
+  "cogs_rate": 0.12,
+  "software": 40000,
+  "marketing": 0.08,
+  "rent": 60000,
+  "capex": 25000,
+  "admin": 30000
+ },
+ "breakeven_month": 5,
+ "y1_by": {
+  "tool": 352800,
+  "audit": 1980000,
+  "drama": 2250000,
+  "ipasset": 990000,
+  "avatar": 1265000,
+  "course1": 540000,
+  "course2": 672000,
+  "license": 0,
+  "overseas": 0,
+  "pet": 0
+ },
+ "scenarios": {
+  "保守": {
+   "1": {
+    "rev": 6037350,
+    "ebitda": -950284,
+    "margin": -15.7,
+    "fixed_opex": 5760000
+   },
+   "2": {
+    "rev": 15407400,
+    "ebitda": 4095244,
+    "margin": 26.6,
+    "fixed_opex": 8100000
+   },
+   "3": {
+    "rev": 20563350,
+    "ebitda": 5767226,
+    "margin": 28.0,
+    "fixed_opex": 10440000
+   }
+  },
+  "基準": {
+   "1": {
+    "rev": 8049800,
+    "ebitda": 867616,
+    "margin": 10.8,
+    "fixed_opex": 5760000
+   },
+   "2": {
+    "rev": 20543200,
+    "ebitda": 8708144,
+    "margin": 42.4,
+    "fixed_opex": 8100000
+   },
+   "3": {
+    "rev": 27417800,
+    "ebitda": 11900776,
+    "margin": 43.4,
+    "fixed_opex": 10440000
+   }
+  },
+  "樂觀": {
+   "1": {
+    "rev": 9257270,
+    "ebitda": 1958356,
+    "margin": 21.2,
+    "fixed_opex": 5760000
+   },
+   "2": {
+    "rev": 23624680,
+    "ebitda": 11475884,
+    "margin": 48.6,
+    "fixed_opex": 8100000
+   },
+   "3": {
+    "rev": 31530470,
+    "ebitda": 15580906,
+    "margin": 49.4,
+    "fixed_opex": 10440000
+   }
+  }
+ },
+ "scenario_first_pos": {
+  "保守": 5,
+  "基準": 5,
+  "樂觀": 5
+ },
+ "assumptions": {
+  "currency": "NT$",
+  "period": "Y1=2027、Y2=2028、Y3=2029（會計年度自 1 月起算）",
+  "note": "全部為規劃推估，非承諾；單價需以實際報價與成交驗證。"
+ }
+};</script>
+</head>
+<body>
+
+<aside class="rail">
+  <div class="rail-brand">
+    <div class="brand-mark"><span class="brand-dot"></span>MURMUR</div>
+    <p>AI 內容產業產品線<br>規劃解析 · PRD · 商業計畫</p>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-group">解析</div>
+    <a href="#s1" data-sec="s1"><span class="n">01</span><span>總覽</span></a>
+    <a href="#s2" data-sec="s2"><span class="n">02</span><span>市場訊號</span></a>
+    <a href="#s3" data-sec="s3"><span class="n">03</span><span>產品線矩陣</span></a>
+    <a href="#s4" data-sec="s4"><span class="n">04</span><span>優先序</span></a>
+    <a href="#s5" data-sec="s5"><span class="n">05</span><span>七大主線</span></a>
+    <a href="#s6" data-sec="s6"><span class="n">06</span><span>交叉組合</span></a>
+    <a href="#s7" data-sec="s7"><span class="n">07</span><span>落地節奏</span></a>
+    <a href="#s8" data-sec="s8"><span class="n">08</span><span>風控原則</span></a>
+    <a href="#s9" data-sec="s9"><span class="n">09</span><span>差異化</span></a>
+    <div class="rail-group">交付</div>
+    <a href="#s10" data-sec="s10"><span class="n">10</span><span>PRD</span></a>
+    <a href="#s11" data-sec="s11"><span class="n">11</span><span>商業計畫</span></a>
+  </nav>
+  <div class="rail-foot">
+    v1.0 · 2026.12.06<br>推估數字，非承諾
+  </div>
+</aside>
+
+<nav class="mnav" aria-label="章節導覽">
+  <div class="mnav-scroll">
+    <a href="#s1" data-sec="s1"><b>01</b>總覽</a>
+    <a href="#s2" data-sec="s2"><b>02</b>市場</a>
+    <a href="#s3" data-sec="s3"><b>03</b>矩陣</a>
+    <a href="#s4" data-sec="s4"><b>04</b>優先序</a>
+    <a href="#s5" data-sec="s5"><b>05</b>主線</a>
+    <a href="#s6" data-sec="s6"><b>06</b>組合</a>
+    <a href="#s7" data-sec="s7"><b>07</b>節奏</a>
+    <a href="#s8" data-sec="s8"><b>08</b>風控</a>
+    <a href="#s9" data-sec="s9"><b>09</b>差異</a>
+    <a href="#s10" data-sec="s10"><b>10</b>PRD</a>
+    <a href="#s11" data-sec="s11"><b>11</b>財務</a>
+  </div>
+</nav>
+
+<div class="progress"><i id="prog"></i></div>
+
+<main class="main">
+
+<!-- ================= 01 總覽 ================= -->
+<section id="s1" class="hero">
+  <div class="wrap">
+    <div class="hero-top rv">
+      <div class="eyebrow">內容事業 · 產品線規劃 v1.0</div>
+      <div class="eyebrow">2026.12.06 ／ 內部核可版</div>
+    </div>
+
+    <h1 class="rv">把「過得了審、接得上鏡」<br><span>做成可以賣的產品。</span></h1>
+
+    <p class="lede rv">原規劃是一份選項清單。這份文件把它變成可執行的東西：17 條產品線重新排序、收斂成 1 個產品與 3 種賣法，並補上定價、驗收條件與三年財務推估。</p>
+
+    <div class="hero-meta rv">
+      <div><b>17 → 1</b><span>產品線收斂為單一 MVP</span></div>
+      <div><b>3 種賣法</b><span>訂閱 · 專案 · 陪跑</span></div>
+      <div><b>0–6 月</b><span>第一梯：先拿現金流</span></div>
+      <div><b>NT$ 805 萬</b><span>Y1 營收推估（非承諾）</span></div>
+    </div>
+
+    <div class="axes rv">
+      <div class="axis">
+        <div class="k">主軸 01</div>
+        <h3>內容主線</h3>
+        <p>AI 真人劇、精品影集、互動影游。用合規與美學規範做「可上線」的內容，而不是可展示的 Demo。</p>
+      </div>
+      <div class="axis">
+        <div class="k">主軸 02</div>
+        <h3>資產主線</h3>
+        <p>原創 IP、角色人格、虛擬資產庫。每一支片都要留下下一支能直接用的角色、場景與聲音。</p>
+      </div>
+      <div class="axis">
+        <div class="k">主軸 03</div>
+        <h3>服務主線</h3>
+        <p>B 端工具、課程陪跑、垂直行業應用。把流程賣給同業，讓能力變成收入而不是成本。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 市場訊號 ================= -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>三個結構性變化，讓「流程」第一次有價格</h2>
+        <p class="lede">不是 AI 變強了，是買方判斷供給的方式變了。以下三件事同時發生，才讓合規與一致性從成本變成賣點。</p>
+      </div>
+    </div>
+
+    <div class="grid g3 rv">
+      <div class="card">
+        <div class="k">供給側</div>
+        <h3>供給爆炸，可信供給稀缺</h3>
+        <p>生成門檻下降讓供給量快速放大；能做到「同一角色、同一光線、同一質感」的團隊沒有同步增加。買方的問題從「找不找得到人做」變成「怎麼確認這家做得到」。</p>
+      </div>
+      <div class="card">
+        <div class="k">審核側</div>
+        <h3>審核前移，過程成為交付物</h3>
+        <p>平台要求可追溯的製作材料：操作錄屏、提示詞、分鏡、資產圖。製作證明本身開始有市場，而且有預算科目。</p>
+      </div>
+      <div class="card">
+        <div class="k">變現側</div>
+        <h3>付費轉免費，成本敏感度上升</h3>
+        <p>收入從用戶付費轉為平台廣告分帳，供給方對單位成本與產能的敏感度大幅上升——這正好是工具與流程的賣點。</p>
+      </div>
+    </div>
+
+    <div class="sub">可查核的市場數據</div>
+    <div class="twrap rv">
+      <table>
+        <thead><tr><th>指標</th><th>數值</th><th style="min-width:240px">來源與年份</th></tr></thead>
+        <tbody>
+          <tr><td class="name">中國網絡視聽行業市場規模</td><td>12,876.61 億元人民幣，同比 +5.3%</td><td>《中國網絡視聽發展研究報告（2026）》，2026 發布</td></tr>
+          <tr><td class="name">微短劇用戶規模</td><td>6.62 億人，使用率 59.7%</td><td>《中國網絡視聽發展研究報告（2025）》，截至 2024-12</td></tr>
+          <tr><td class="name">2025 全年上線微短劇</td><td>約 3.3 萬部；取得發行許可的重點微短劇 691 部</td><td>國家廣播電視總局，經中研普華 2026 彙整</td></tr>
+          <tr><td class="name">微短劇變現結構</td><td>IAA（免費＋廣告分帳）71%、IAP 26%、混合 3%</td><td>界面新聞引行業數據，經中研普華 2026 彙整</td></tr>
+          <tr><td class="name">微短劇市場規模</td><td>「突破 500 億元，超越電影票房」</td><td>2025 世界互聯網大會烏鎮峰會報告，人民網 2026-03 報導</td></tr>
+          <tr><td class="name">市場規模預測</td><td>2027 前後破千億元，2030 向 1,500 億元</td><td>艾媒咨詢（機構預測，非官方統計）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">← 表格可左右滑動</div>
+
+    <div class="note warn rv" style="margin-top:18px">
+      <b>口徑說明。</b>上表同時存在「500 億」與「千億」兩種說法，差異來自統計範圍（是否計入小程序劇、廣告分帳、海外收入）與發布機構。本計畫<b>不以市場總量推算營收</b>，只取三個方向性訊號：用戶已達國民級、變現轉向免費分帳、供給量快速膨脹。任何「市場規模 × 市占率」的算法，在本案一律不採用。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 產品線矩陣 ================= -->
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>產品線矩陣：17 條，但只有一組能力</h2>
+        <p class="lede">依原規劃的七大分類整理。可依分類篩選——你會發現「難度低、風險低、現金流快」的選項，全部集中在同一組能力上。</p>
+      </div>
+    </div>
+
+    <div class="chips rv" id="catChips">
+      <button class="chip on" data-cat="all">全部 17</button>
+      <button class="chip" data-cat="精品影視開發">精品影視 3</button>
+      <button class="chip" data-cat="IP 生態">IP 生態 3</button>
+      <button class="chip" data-cat="課程＆陪跑">課程陪跑 3</button>
+      <button class="chip" data-cat="垂直生活應用">垂直應用 3</button>
+      <button class="chip" data-cat="數位人＆直播">數位人 2</button>
+      <button class="chip" data-cat="機器人＆機器寵物">機器人 1</button>
+      <button class="chip" data-cat="出海專線">出海 1</button>
+      <button class="chip" data-cat="配套風控">配套風控 1</button>
+    </div>
+
+    <div class="twrap rv">
+      <table id="matrix">
+        <thead>
+          <tr>
+            <th style="min-width:230px">產品名稱</th>
+            <th style="min-width:190px">目標客群</th>
+            <th style="min-width:170px">獲利模式</th>
+            <th>開發難度</th>
+            <th>風險</th>
+            <th style="min-width:150px">回報屬性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cat="精品影視開發"><td class="name">合規 AI 精品短劇、連續影集<br><span class="small">國內版＋海外版</span></td><td>平台方、自營發行、海外發行商</td><td>分帳、版權賣斷、預購</td><td><span class="tag">中高</span></td><td><span class="tag warn">中 · 審查／版權</span></td><td>高回報、週期長</td></tr>
+          <tr data-cat="精品影視開發"><td class="name">互動影游／VR 沉浸劇、文旅虛擬劇</td><td>遊戲發行商、觀光園區、博物館、品牌</td><td>付費章節、專案定製、授權</td><td><span class="tag">高</span></td><td><span class="tag warn">中</span></td><td>長期版權＋一次性專案款</td></tr>
+          <tr data-cat="精品影視開發"><td class="name">劇組 B 端生產工具包<br><span class="small">分鏡、預演、配音、口型對齊</span></td><td>其他 AI 製作團隊、小型影視工作室</td><td>訂閱、一次性套裝、代工</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>穩定持續現金流</td></tr>
+          <tr data-cat="IP 生態"><td class="name">原創虛擬人物 IP 營運<br><span class="small">人物卡、統一視覺、人格</span></td><td>直播商、品牌、遊戲廠、周邊廠</td><td>分級授權費、IP 分成</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>長期資產、複用性高</td></tr>
+          <tr data-cat="IP 生態"><td class="name">IP 衍生自動化內容<br><span class="small">條漫、短動畫、有聲書、社群素材</span></td><td>IP 持有者、品牌行銷部</td><td>代工包月、素材包販售</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>輕資產、可批量</td></tr>
+          <tr data-cat="IP 生態"><td class="name">IP 周邊自動化開發<br><span class="small">立繪、貼圖、公仔打樣參考</span></td><td>電商、周邊廠、粉絲會員</td><td>設計服務、會員內容、授權</td><td><span class="tag p1">低</span></td><td><span class="tag p1">低</span></td><td>小額、高周轉</td></tr>
+          <tr data-cat="課程＆陪跑"><td class="name">公開入門引流課程</td><td>創作者、小工作室、自媒體</td><td>課程售價、引流導高階</td><td><span class="tag p1">低</span></td><td><span class="tag p1">低</span></td><td>引流為主、利潤普通</td></tr>
+          <tr data-cat="課程＆陪跑"><td class="name">專業進階班<br><span class="small">一致性、出海、合規、影游</span></td><td>想升級的製作團隊</td><td>高價實作坊、線上課程</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>毛利高</td></tr>
+          <tr data-cat="課程＆陪跑"><td class="name">顧問陪跑包<br><span class="small">流程、規範、風險審核</span></td><td>中大型新切入 AI 影視公司</td><td>顧問月費、專案審核費</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>高單價</td></tr>
+          <tr data-cat="垂直生活應用"><td class="name">萌寵配套 AI 服務<br><span class="small">初篩、紀念影片、形象生成</span></td><td>獸醫診所、寵物品牌、飼主</td><td>系統月租、單次內容製作</td><td><span class="tag p1">中</span></td><td><span class="tag warn">中 · 醫療邊界</span></td><td>量大、情緒價值高</td></tr>
+          <tr data-cat="垂直生活應用"><td class="name">命理輔助工具、民俗內容</td><td>命理師、自媒體、民俗工作室</td><td>後台訂閱、素材包、報告生成</td><td><span class="tag p1">中</span></td><td><span class="tag warn">中 · 宣傳邊界</span></td><td>高需求、輕資產</td></tr>
+          <tr data-cat="垂直生活應用"><td class="name">品牌商業內容代工<br><span class="small">廣告短片、虛擬代言人</span></td><td>各行業品牌、行銷代理商</td><td>專案報價、年度合約</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>回款穩定</td></tr>
+          <tr data-cat="數位人＆直播"><td class="name">數位人直播系統＋代營運</td><td>電商賣家、知識博主、服務業</td><td>系統租賃、月費、銷售分成</td><td><span class="tag">中高</span></td><td><span class="tag warn">中 · 內容審核</span></td><td>持續性收入</td></tr>
+          <tr data-cat="數位人＆直播"><td class="name">數位分身授權、動作庫定製<br><span class="small">舞蹈、武術、運動</span></td><td>KOL、動畫團隊、健身品牌</td><td>授權金、素材包、定製費</td><td><span class="tag">高</span></td><td><span class="tag warn">中 · 肖像版權</span></td><td>高單價資產銷售</td></tr>
+          <tr data-cat="機器人＆機器寵物"><td class="name">人格對話套件、互動劇本包</td><td>硬體廠商、陪伴機器人、機器寵物品牌</td><td>SDK 授權、內容包、OTA 訂閱</td><td><span class="tag">高</span></td><td><span class="tag p1">低</span></td><td>B 端長期合約</td></tr>
+          <tr data-cat="出海專線"><td class="name">海外選題、在地化改編、多語全鏈代工</td><td>出海短劇團隊、海外平台</td><td>改編代工、翻譯配音套組、投放</td><td><span class="tag p1">中</span></td><td><span class="tag warn">中 · 各地法規</span></td><td>避開國內紅海</td></tr>
+          <tr data-cat="配套風控"><td class="name">視覺風格規範手冊、前置自查工具</td><td>所有 AI 內容製作團隊</td><td>風格規範報告、審查工具訂閱</td><td><span class="tag p1">中</span></td><td><span class="tag p1">低</span></td><td>當前剛需</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">← 表格可左右滑動</div>
+
+    <div class="note rv" style="margin-top:18px">
+      <b>讀法。</b>把「開發難度」與「風險」兩欄遮住，只看獲利模式——17 條裡有 13 條寫著「專案報價／代工費」，意思是它們本質上是同一種生意：用人力換錢。真正能脫離按件計酬的只有三條：工具訂閱、IP 授權、顧問費。
+    </div>
+  </div>
+</section>
+<!-- ================= 04 優先序 ================= -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>優先序不是直覺，是加權評分</h2>
+        <p class="lede">五個維度、各自 1–5 分：現金流速度 30%、毛利潛力 20%、資產複用 20%、交付可控 15%、風險可控 15%。難度與風險已反向計分（5 分＝最可控），所以分數越高＝越該現在做。</p>
+      </div>
+    </div>
+
+    <div class="map rv">
+      <div class="map-head">
+        <div>
+          <div class="eyebrow">Portfolio map</div>
+          <h3 style="font-size:16px;margin-top:8px">現金流速度 × 資產複用</h3>
+        </div>
+        <div class="legend" style="margin:0">
+          <span><i style="background:#7c78ff"></i>P0 現在做</span>
+          <span><i style="background:#5f8f75"></i>P1 4–9 月</span>
+          <span><i style="background:#767b85"></i>P2 10 月後</span>
+        </div>
+      </div>
+      <div class="plot" id="plot">
+        <span class="qx"></span><span class="qy"></span>
+        <span class="q" style="right:8px;top:6px">甜蜜點</span>
+        <span class="q" style="right:8px;bottom:6px">現金流工具</span>
+        <span class="q" style="left:8px;top:6px">慢熱資產</span>
+        <span class="q" style="left:8px;bottom:6px">暫緩</span>
+        <div id="dots"></div>
+      </div>
+      <div class="map-cap" id="cap">將游標移到點上，看產品線與分數。</div>
+      <noscript><div class="map-cap">互動圖表需開啟 JavaScript；完整分數見下方評分表。</div></noscript>
+      <div class="map-foot">
+        <span>x → 現金流速度</span><span>y ↑ 資產複用</span><span>點大小＝加權分</span>
+      </div>
+    </div>
+
+    <div class="sub">三個關鍵重排</div>
+    <div class="grid g3 rv">
+      <div class="card">
+        <div class="k">重排 01</div>
+        <h3>第一梯 5 項，只有 3 項留在 P0</h3>
+        <p>「IP 素材代工」與「數位人代營運」降為 P1。它們是用人力換現金，能補收入但不解決瓶頸——在沒有工具的情況下擴張，只會把重工率一起放大。</p>
+      </div>
+      <div class="card">
+        <div class="k">重排 02</div>
+        <h3>自有精品劇排在第 16 名</h3>
+        <p>不是不做，是必須等工具鏈與資產庫完成。否則每支片的成本結構，跟現在的自由接案工作室沒有差別——高回報、但沒有壁壘。</p>
+      </div>
+      <div class="card">
+        <div class="k">重排 03</div>
+        <h3>評分第一與第二是同一件事</h3>
+        <p>規範（4.70）與工具包（4.55）共用同一套資產庫與提示詞包。應該合併成一個產品，而不是兩條各自要人、要預算的業務線。</p>
+      </div>
+    </div>
+
+    <div class="note warn rv" style="margin-top:18px">
+      <b>一個必須說清楚的張力。</b>短劇代工占 Y1 營收 28%，優先序卻排第 16。這不是矛盾：<b>代工是營收容器，規範與工具是利潤與壁壘。</b>客戶現在願意付錢的是「幫我做完這支片」，不是「賣我一套流程」。所以策略是用代工養產品、用產品壓代工成本。<br>一旦代工月營收占比超過 <b>40%</b>，團隊就會退回接案工作室的模式——這是本計畫最重要的營運紅線。
+    </div>
+
+    <div class="sub">完整評分表</div>
+    <div class="twrap rv">
+      <table id="scoreTbl">
+        <thead>
+          <tr>
+            <th class="n" style="width:36px">#</th><th style="min-width:220px">產品線</th><th>分類</th>
+            <th class="n">現金流</th><th class="n">毛利</th><th class="n">資產</th><th class="n">交付</th><th class="n">風險</th>
+            <th class="n">加權分</th><th>梯隊</th><th>啟動</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="name">視覺風格規範、前置自查工具</td><td>配套風控</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n" style="color:#b9b6ff">4.70</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">2</td><td class="name">劇組 B 端生產工具包</td><td>精品影視</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n" style="color:#b9b6ff">4.55</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">3</td><td class="name">顧問陪跑包</td><td>課程＆陪跑</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="color:#b9b6ff">4.20</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">4</td><td class="name">專業進階班</td><td>課程＆陪跑</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n" style="color:#b9b6ff">4.00</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">5</td><td class="name">公開入門引流課程</td><td>課程＆陪跑</td><td class="n">5</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">4</td><td class="n" style="color:#b9b6ff">3.85</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">6</td><td class="name">IP 衍生自動化內容</td><td>IP 生態</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">3.80</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">7</td><td class="name">IP 周邊自動化開發</td><td>IP 生態</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">4</td><td class="n">3.55</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">8</td><td class="name">數位人直播系統＋代營運</td><td>數位人</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3.50</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">9</td><td class="name">原創虛擬人物 IP 營運</td><td>IP 生態</td><td class="n">2</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">3.45</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">10</td><td class="name">數位分身授權、動作庫定製</td><td>數位人</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">2</td><td class="n">3</td><td class="n">3.45</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">11</td><td class="name">品牌商業內容代工</td><td>垂直應用</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">3.40</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">12</td><td class="name">海外選題／在地化／多語代工</td><td>出海</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3.20</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">13</td><td class="name">萌寵配套 AI 服務</td><td>垂直應用</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3.00</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">14</td><td class="name">命理輔助工具、民俗內容</td><td>垂直應用</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">3.00</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">15</td><td class="name">人格對話套件、互動劇本包</td><td>機器人</td><td class="n">1</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">3.00</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">16</td><td class="name">合規 AI 精品短劇、連續影集</td><td>精品影視</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">2.75</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">17</td><td class="name">互動影游／VR 沉浸劇、文旅虛擬劇</td><td>精品影視</td><td class="n">1</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">3</td><td class="n">2.30</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">← 表格可左右滑動</div>
+  </div>
+</section>
+
+<!-- ================= 05 七大主線 ================= -->
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>七大主線：每一條的內容、邊界與前置條件</h2>
+        <p class="lede">原規劃的細項整理成可閱讀的規格。每條線都標了「什麼時候做」與「不能越過的界」，避免執行時各自解讀。</p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div class="line-row">
+        <div class="lr-id">3.1</div>
+        <div class="lr-body">
+          <h3>AI 真人劇／精品劇與影集</h3>
+          <p>合規精品微短劇、連續影集：正版 IP、原創劇本、可溯源素材，走備案精品路線。海外版做多語配音與在地化改編（東南亞、華人圈、歐美）。年代、鄉土、懸疑等在地題材建立可複用的場景與人物資產庫。</p>
+          <p class="sub2">影游與 VR</p>
+          <p>手機端輕量互動影游（分支短劇、戀愛／懸疑解謎、可內置付費章節）；中高階 VR 沉浸劇（定點觀看／自由走動）供展覽、文旅、商業空間定製；虛擬棚配套做 Previs、數位替身走位、LED 棚實時合成。</p>
+          <p class="sub2">劇組 B 端工具包</p>
+          <p>AI 分鏡、台詞潤色、人物卡、服裝道具設定圖；多版本試片與預告自動剪輯；配音、專屬聲線（授權範圍內）、多語配音與口型對齊。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · M10+</span><span class="tag">工具包為 P0</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.2</div>
+        <div class="lr-body">
+          <h3>IP 授權生態</h3>
+          <p>虛擬人物 IP 營運：固定人設、統一畫風、專屬聲線、人物設定手冊；授權分級為短劇使用權、直播形象權、周邊商品化權、海外改編權。衍生內容自動生產：角色日常短動畫、條漫、社群貼文、語音故事、有聲書。周邊自動化：立繪、Q 版、商品圖、動態表情包、貼圖、桌布。</p>
+          <p class="sub2">人格引擎與會員</p>
+          <p>單一 IP 具備固定記憶、性格、語氣，可同時接入直播、對話機器人、有聲故事、遊戲 NPC；季節化內容與粉絲工具（角色對話、客製短篇、生成合照、限定立繪）。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p1">P1 · M4–M9</span><span class="tag">需資產庫先到位</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.3</div>
+        <div class="lr-body">
+          <h3>課程開發與陪跑</h3>
+          <p>三層結構：引流層（AI 短劇基礎、提示詞、數位人入門、剪輯流程）→ 利潤層（精品 AI 影視、畫面一致性、影游製作、出海短劇、合規與版權，實作坊帶學員跑完整支作品）→ 高單價層（流程搭建、風險審查、美學規範、海外選題、專案審稿與風格驗收）。</p>
+          <p class="sub2">垂直應用課程</p>
+          <p>數位人直播營運、AI 寵物影像、AI 命理內容、商業圖文影片生產流程。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p0">P0 · M1–M3</span><span class="tag">獲客成本，不是利潤線</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.4</div>
+        <div class="lr-body">
+          <h3>生活與商業垂直應用</h3>
+          <p><b>萌寵</b>：症狀初篩助手、健康紀錄、皮膚問題圖片辨識；寵物數位形象（動畫短片、寫真、紀念影片）；知識客服與養護手冊生成；獸醫診所線上初診＋轉診引導。</p>
+          <p class="bound">邊界：定位「資訊參考與分流工具」，不做診斷結論、不替代獸醫。</p>
+          <p><b>命理與民俗</b>：排盤、問答整理、解說文稿、客戶報告；民俗題材短劇與圖文（文化敘事，不做吉凶保證）；命理主題數位人做知識解說與科普。</p>
+          <p class="bound">邊界：不做保證式預言、不做醫療與投資建議、避免誘導性付費。</p>
+          <p><b>品牌代工</b>：品牌短影片、廣告劇、互動影游、虛擬代言人；直播腳本、行銷圖文、產品動畫、商品展示。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · M10+</span><span class="tag warn">醫療／宣傳邊界</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.5</div>
+        <div class="lr-body">
+          <h3>數位人與實時直播</h3>
+          <p>直播系統與代營運：常駐主播（帶貨、知識、陪伴、命理／寵物），實時口型表情手勢同步，AI 自動回覆留言。授權數位分身：KOL、藝人、企業主授權，明確使用範圍與輸出前審核。動作庫定製：武打、舞蹈、民俗儀式動作、運動教學動畫包。虛擬活動：線上發布會、虛擬展攤、角色見面會。24 小時輪播：多頻道排班、腳本自動更新、精華自動剪成短影音。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p1">P1 · M4–M9</span><span class="tag">先做代營運再賣系統</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.6</div>
+        <div class="lr-body">
+          <h3>機器人與機器寵物</h3>
+          <p>可換人格對話引擎套件：多 IP 性格切換、情境劇本包（睡前故事、互動遊戲、情緒安撫）。遠端內容更新：OTA 更新故事包、台詞、聲音、互動玩法；家長後台與內容分級。商業導覽機器人：展場、博物館、店面的導覽劇本、多語解說、互動小劇情。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · M10+</span><span class="tag">需要硬體夥伴</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.7</div>
+        <div class="lr-body">
+          <h3>海外出海專線</h3>
+          <p>市場前置選題（各地熱度、平台規則、題材避坑清單）→ 在地化改編（文化習慣與價值觀）→ 多語全鏈代工（翻譯改寫、在地配音、口型對齊、封面、預告、標題與投放素材）→ 合規協助（海外版權登記、當地平台備案）→ 反向引進（代理海外小 IP，改編成短劇／影游）。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · 需先定義主場</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 交叉組合 ================= -->
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">06</div>
+      <div>
+        <h2>交叉組合：把單項包成買方聽得懂的方案</h2>
+        <p class="lede">單賣工具很難賣，單賣代工只能比價。六個組合是「用一個故事賣三個能力」的包裝方式，並標示首年是否推出。</p>
+      </div>
+    </div>
+
+    <div class="combo rv">
+      <div class="combo-row"><div class="cl">A</div><div><b>精品短劇代工包</b><span>影視團隊 ＋ 風格規範 ＋ 審查自檢</span></div><div class="cs">平台、製片方</div><div><span class="tag p0">首年主力</span></div></div>
+      <div class="combo-row"><div class="cl">B</div><div><b>IP 全授權包</b><span>角色人格 ＋ 數位人直播 ＋ 貼圖周邊</span></div><div class="cs">品牌、直播商</div><div><span class="tag p2">第二年</span></div></div>
+      <div class="combo-row"><div class="cl">C</div><div><b>文旅沉浸專案</b><span>影游引擎 ＋ VR 場景 ＋ 劇本</span></div><div class="cs">園區、博物館</div><div><span class="tag p2">第三年</span></div></div>
+      <div class="combo-row"><div class="cl">D</div><div><b>團隊孵化計畫</b><span>課程 ＋ 陪跑顧問 ＋ 資產素材庫</span></div><div class="cs">新切入團隊</div><div><span class="tag p0">首年主力</span></div></div>
+      <div class="combo-row"><div class="cl">E</div><div><b>獸醫診所配套</b><span>寵物輔助系統 ＋ 寵物數位影像</span></div><div class="cs">獸醫、寵物品牌</div><div><span class="tag p2">第二年</span></div></div>
+      <div class="combo-row"><div class="cl">F</div><div><b>出海發行包</b><span>多語配音 ＋ 在地改編 ＋ 投放素材</span></div><div class="cs">出海團隊、海外平台</div><div><span class="tag p2">第二年</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 落地節奏 ================= -->
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">07</div>
+      <div>
+        <h2>落地節奏：三梯隊，各有退場條件</h2>
+        <p class="lede">梯隊不是時間表，是資源順序。每梯都有「什麼時候該往下走」的判準，避免第一梯還沒站穩就開第二梯。</p>
+      </div>
+    </div>
+
+    <div class="tiers rv">
+      <div class="tier">
+        <div class="k">第一梯</div>
+        <h3>快速落地、驗證市場</h3>
+        <div class="when">0–6 個月 · 先拿現金流</div>
+        <ul>
+          <li><span class="m">01</span><span>劇組工具包（Studio Kit）</span></li>
+          <li><span class="m">02</span><span>視覺風格規範＋審查顧問</span></li>
+          <li><span class="m">03</span><span>公開入門課程（獲客）</span></li>
+          <li><span class="m">04</span><span>IP 素材代工（P1，M4 起）</span></li>
+          <li><span class="m">05</span><span>數位人直播代營運（P1）</span></li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="k">第二梯</div>
+        <h3>積累資產、拉高毛利</h3>
+        <div class="when">6–18 個月 · 訂閱占比 ≥ 15%</div>
+        <ul>
+          <li><span class="m">01</span><span>原創 IP 開發與授權</span></li>
+          <li><span class="m">02</span><span>海外短劇代工（多語包）</span></li>
+          <li><span class="m">03</span><span>寵物內容服務</span></li>
+          <li><span class="m">04</span><span>專業進階班＋陪跑放大</span></li>
+          <li><span class="m">05</span><span>品牌年度代工合約</span></li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="k">第三梯</div>
+        <h3>長期重資產</h3>
+        <div class="when">18 個月以上 · 另立專案融資</div>
+        <ul>
+          <li><span class="m">01</span><span>VR 影游與文旅沉浸</span></li>
+          <li><span class="m">02</span><span>機器人內容 SDK</span></li>
+          <li><span class="m">03</span><span>自有精品劇與影集</span></li>
+          <li><span class="m">04</span><span>專屬動作資產庫</span></li>
+          <li><span class="m">05</span><span>互動影游發行</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">進場判準</div>
+    <div class="grid g3 rv">
+      <div class="card"><div class="k">第一梯 → 第二梯</div><p>訂閱客戶 ≥ 10 家、月營收 ≥ 35 萬、且規範案交付週期 ≤ 3 週。沒達到就先修交付，不加新線。</p></div>
+      <div class="card"><div class="k">第二梯 → 第三梯</div><p>訂閱占營收 ≥ 20%、IP 授權有第一筆收入、且團隊有專職 PM。否則重資產會吃掉現金流。</p></div>
+      <div class="card"><div class="k">任何時候的煞車</div><p>代工占月營收 &gt; 40% 連續兩個月，即暫停新接案，把人力拉回產品與資產。</p></div>
+    </div>
+
+    <div class="sub">前 90 天</div>
+    <div class="twrap rv">
+      <table>
+        <thead><tr><th style="width:110px">週次</th><th style="min-width:300px">行動</th><th>完成定義</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">W1–W2</td><td class="name">敲定市場口徑與品牌掛載；四類合約模板</td><td>四份文件可寄出</td></tr>
+          <tr><td class="mono">W3–W4</td><td class="name">報價表與交付清單定稿；選 3 家種子客戶</td><td>3 家口頭同意、1 家簽約</td></tr>
+          <tr><td class="mono">W5–W8</td><td class="name">用真實專案跑完「建案 → 規範書 → 資產入庫」</td><td>一份 8–12 頁規範書交付並簽認</td></tr>
+          <tr><td class="mono">W9–W10</td><td class="name">連續性檢查 v1（規則型）上線內測</td><td>3 支實片、檢出率 ≥ 80%</td></tr>
+          <tr><td class="mono">W11–W12</td><td class="name">第一份審查自查報告送客戶／平台</td><td>報告被實際使用、無退回</td></tr>
+          <tr><td class="mono">W13</td><td class="name">覆盤定價、交付工時、重工率</td><td>一頁覆盤＋下一季目標</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- ================= 08 風控 ================= -->
+<section id="s8">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">08</div>
+      <div>
+        <h2>風控：六條原則與四類邊界文件</h2>
+        <p class="lede">合規不是法務的事後檢查，是產品規格的一部分。以下六條在原規劃的基礎上，補上「誰負責、什麼時候攔」。</p>
+      </div>
+    </div>
+
+    <div class="rules rv">
+      <div class="rule"><div class="rn">01</div><div><b>授權先行</b><p>人物、聲音、肖像須有書面授權，禁止盜臉、禁止未授權訓練。建檔時即檢查，缺授權不得進入製作。</p></div><div class="rw">建案時</div></div>
+      <div class="rule"><div class="rn">02</div><div><b>雙版本劇本</b><p>國內版與海外版分開標示，對應各自審查規則；同一劇本可輸出兩份不同規則的報告。</p></div><div class="rw">開發期</div></div>
+      <div class="rule"><div class="rn">03</div><div><b>邊界定位</b><p>命理、醫療類產品統一表述為「資訊參考工具」，不出診斷結論、不做保證式預言。</p></div><div class="rw">文案與產品頁</div></div>
+      <div class="rule"><div class="rn">04</div><div><b>留痕備查</b><p>AI 生成素材保留提示詞、工程檔、資產來源；留痕預設開啟，不可關閉。</p></div><div class="rw">全程</div></div>
+      <div class="rule"><div class="rn">05</div><div><b>輸出前審核</b><p>數位人與分身內容需第二人簽核才能匯出交付包；未簽核不得播出。</p></div><div class="rw">交付前</div></div>
+      <div class="rule"><div class="rn">06</div><div><b>合約模板化</b><p>版權、肖像、醫療、民俗四類邊界文件做成標準模板，每案只微調，不重寫。</p></div><div class="rw">M0 完成</div></div>
+    </div>
+
+    <div class="sub">四類標準文件</div>
+    <div class="grid g4 rv">
+      <div class="card"><div class="k">Doc 01</div><h3>版權</h3><p>素材來源、授權範圍、改作與再授權條件、違約處理。</p></div>
+      <div class="card"><div class="k">Doc 02</div><h3>肖像</h3><p>使用媒介、期限、地域、可撤回機制、數位分身專屬條款。</p></div>
+      <div class="card"><div class="k">Doc 03</div><h3>醫療</h3><p>資訊參考定位、免責聲明、不得替代診斷、轉診引導。</p></div>
+      <div class="card"><div class="k">Doc 04</div><h3>民俗</h3><p>文化敘事定位、不做吉凶保證、避免誘導性付費。</p></div>
+    </div>
+
+    <div class="note rv" style="margin-top:18px">
+      <b>產業背景。</b>平台對 AI 內容審核持續趨嚴，普遍要求提交製作證明（軟體操作錄屏、提示詞、分鏡、資產圖），並對題材、備案、變現渠道加強管理。合規前置已經從「加分項」變成「上線門檻」——這正是本產品線存在的理由。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 差異化 ================= -->
+<section id="s9">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">09</div>
+      <div>
+        <h2>差異化：不是功能更多，是交付得出證明</h2>
+        <p class="lede">右欄每一項，都是客戶在比價時無法從報價單看出、卻在交片時會痛的東西。</p>
+      </div>
+    </div>
+
+    <div class="twrap rv">
+      <table class="compare">
+        <thead><tr><th style="width:50%">一般 AI 工作室</th><th style="width:50%">本團隊</th></tr></thead>
+        <tbody>
+          <tr><td>只會寫提示詞</td><td class="win">有美學規範手冊與風格鎖定方法</td></tr>
+          <tr><td>畫面每鏡不一致</td><td class="win">光影與色彩全程鎖定，可連續生產</td></tr>
+          <tr><td>上線常卡審核</td><td class="win">有前置自查與留存證明</td></tr>
+          <tr><td>單片收入</td><td class="win">IP 授權 ＋ 工具訂閱 ＋ 顧問費多層收入</td></tr>
+          <tr><td>只做國內</td><td class="win">國內 ＋ 海外雙軌</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">五道壁壘：不是多做功能就能追上</div>
+    <div class="grid g2 rv">
+      <div class="card"><div class="k">Moat 01</div><h3>規範庫</h3><p>年代、醫療、懸疑、民俗各類型的風格與鏡頭規則，是幾十支片沉澱出來的。可以模仿格式，無法現買內容。</p></div>
+      <div class="card"><div class="k">Moat 02</div><h3>資產庫</h3><p>角色、場景、道具的版本與授權紀錄。客戶的專案越多，換供應商的成本越高。</p></div>
+      <div class="card"><div class="k">Moat 03</div><h3>審查規則庫</h3><p>國內／海外雙軌規則與歷史判定紀錄，越用越準；誤報與漏報的邊界只有做過才知道。</p></div>
+      <div class="card"><div class="k">Moat 04</div><h3>交付紀錄</h3><p>「上線且未補件」的案例，是 B 端最難取得的信任資產，也是最貴的銷售材料。</p></div>
+      <div class="card" style="grid-column:1/-1"><div class="k">Moat 05</div><h3>人才與 SOP</h3><p>把「會做的人」變成「照著做就對」的流程。這是唯一能規模化的一道——也是本計畫第一年真正要建的東西。</p></div>
+    </div>
+  </div>
+</section>
+<!-- ================= 10 PRD ================= -->
+<section id="s10">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">10</div>
+      <div>
+        <h2>PRD：一個產品，三種賣法</h2>
+        <p class="lede">17 條產品線裡，評分最高的五項其實是同一條能力棧的三個介面。合併成 Studio Kit，並定義可驗收的範圍。</p>
+      </div>
+    </div>
+
+    <div class="doc-strip rv">
+      <div><span>文件版本</span><b>v1.0</b></div>
+      <div><span>狀態</span><b>待核可</b></div>
+      <div><span>範圍</span><b>第一梯 0–6 個月</b></div>
+      <div><span>北極星</span><b>每月通過驗收的集數</b></div>
+    </div>
+
+    <div class="sub">產品定位</div>
+    <p class="lede rv" style="color:var(--t1);font-size:18px;max-width:58ch">Studio Kit 不是生成工具，是<b>製作過程的作業系統</b>——它管的不是生成得多漂亮，而是「這一集能不能被驗收、下一集能不能更快」。</p>
+
+    <div class="stack rv">
+      <div class="stack-row"><div class="sl">風格規範</div><div class="sd">知道要長什麼樣：色彩、光線、鏡頭、材質、人物規則</div></div>
+      <div class="stack-row"><div class="sl">資產庫＋檢查</div><div class="sd">確定每一鏡都一樣：版本、授權標籤、連續性檢查</div></div>
+      <div class="stack-row"><div class="sl">審查＋交付</div><div class="sd">證明做得到：風險預檢、報告、交付包、驗收紀錄</div></div>
+      <div class="stack-row"><div class="sl">陪跑</div><div class="sd">教會別人也做得到：流程建置、SOP、驗收</div></div>
+    </div>
+
+    <div class="sub">三種賣法</div>
+    <div class="grid g3 rv">
+      <div class="card price">
+        <div class="k">訂閱</div>
+        <div class="big">NT$ 9,800<small>／月／客戶</small></div>
+        <h3>Studio Kit 工作台</h3>
+        <p>資產庫、規範版本、連續性檢查、審查報告。含 5 席、10 個專案。定位：低於一名初階剪輯的月薪。</p>
+        <div class="pmeta"><span>毛利率 ~85%</span><span>Y1 目標 10 家</span></div>
+      </div>
+      <div class="card price">
+        <div class="k">專案</div>
+        <div class="big">NT$ 180,000<small>／案</small></div>
+        <h3>規範書＋審查報告</h3>
+        <p>8–12 頁規範書、提示詞包、測試圖集、檢查清單；審查報告可加購 45,000。交付週期 ≤ 3 週。</p>
+        <div class="pmeta"><span>毛利率 ~75%</span><span>Y1 目標 11 案</span></div>
+      </div>
+      <div class="card price">
+        <div class="k">陪跑</div>
+        <div class="big">NT$ 350,000<small>／8 週</small></div>
+        <h3>流程建置與驗收</h3>
+        <p>協助搭建製作流程、定義美學規範、建立審查機制，最後以一支實片驗收。</p>
+        <div class="pmeta"><span>毛利率 ~70%</span><span>Y1 目標 2 期</span></div>
+      </div>
+    </div>
+
+    <div class="sub">範圍</div>
+    <div class="grid g2 rv">
+      <div class="card">
+        <div class="k" style="color:var(--ok)">In scope · MVP</div>
+        <ul class="plain" style="margin-top:10px">
+          <li>M1 資產庫：人物卡、場景、道具、配音樣本、版本與授權標籤</li>
+          <li>M2 風格規範：規範書 → 提示詞包 → 測試圖集 → 檢查清單</li>
+          <li>M3 連續性檢查：光源、膚色、道具、人物長相</li>
+          <li>M4 審查自查：劇本風險、畫面風險、報告輸出</li>
+          <li>M5 交付流程：報價、交付清單、驗收紀錄</li>
+          <li>M6 服務與課程：規範案、陪跑、入門課、進階班</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k" style="color:var(--warn)">Out of scope · 本版不做</div>
+        <ul class="plain" style="margin-top:10px">
+          <li>不做端到端生成模型、不訓練基礎模型</li>
+          <li>不做面向一般消費者的 C 端產品</li>
+          <li>不做自動剪輯成片（僅出分鏡／預演／檢查）</li>
+          <li>不出法律意見；報告定位為送審輔助材料</li>
+          <li>海外多語配音全鏈列 P1（第二梯）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">功能需求與驗收條件</div>
+    <div class="epics rv">
+      <details open>
+        <summary><span class="id">E1</span><span class="t">專案與資產庫</span><span class="c">5 項需求</span></summary>
+        <div class="body">
+          <p>解決「每鏡重做、資產不能複用」。這是所有其他功能的地基。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-101</td><td>建立專案，綁定客戶、劇本版本、交付期限</td><td><span class="tag p0">P0</span></td><td>新專案 3 分鐘內建立完成，必填欄位檢核有效</td></tr>
+                <tr><td class="mono">FR-102</td><td>資產入庫：人物卡／場景／道具／配音樣本</td><td><span class="tag p0">P0</span></td><td>單批 50 個資產上傳成功，失敗項目有清單</td></tr>
+                <tr><td class="mono">FR-103</td><td>版本控管：每次修改保留版本與修改人</td><td><span class="tag p0">P0</span></td><td>可回溯任一資產 v1..vN 並一鍵還原</td></tr>
+                <tr><td class="mono">FR-104</td><td>授權標籤：可商用／可海外／限案／待確認</td><td><span class="tag p0">P0</span></td><td>標籤完整率 100%，缺標籤即阻擋匯出</td></tr>
+                <tr><td class="mono">FR-105</td><td>跨專案搜尋（角色名、場景類型、道具）</td><td><span class="tag p1">P1</span></td><td>1,000 筆資產下搜尋 &lt; 1 秒</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E2</span><span class="t">風格規範產生器</span><span class="c">4 項需求</span></summary>
+        <div class="body">
+          <p>解決「品質無法報價」。規範書是報價的依據，也是客戶簽認的對象。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-201</td><td>由範例圖＋關鍵詞產出規範書（色彩、光線、鏡頭、材質、人物規則）</td><td><span class="tag p0">P0</span></td><td>4 小時內完成 8–12 頁，含 5 組對照圖</td></tr>
+                <tr><td class="mono">FR-202</td><td>自動生成可複製的提示詞包（正／負向）</td><td><span class="tag p0">P0</span></td><td>與規範書章節一一對應，缺項為 0</td></tr>
+                <tr><td class="mono">FR-203</td><td>測試圖集與開拍前檢查清單</td><td><span class="tag p0">P0</span></td><td>清單 ≥ 12 項，每項有判定標準與範例</td></tr>
+                <tr><td class="mono">FR-204</td><td>規範版本鎖定：客戶簽認後凍結</td><td><span class="tag p0">P0</span></td><td>凍結後修改產生 v+1 並留簽認紀錄</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E3</span><span class="t">連續性檢查</span><span class="c">4 項需求</span></summary>
+        <div class="body">
+          <p>解決「角色漂移」。技術路線為規則＋視覺模型輔助，輸出必須可人工覆核，不把誤判當結論。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-301</td><td>同場景多鏡比對光源方向、色溫、膚色、道具、人物特徵</td><td><span class="tag p0">P0</span></td><td>12 鏡批次 ≤ 5 分鐘，每項給「通過／疑似／不通過」與依據</td></tr>
+                <tr><td class="mono">FR-302</td><td>問題標記與重生成清單</td><td><span class="tag p0">P0</span></td><td>每項含鏡號、區域截圖、建議修正提示詞</td></tr>
+                <tr><td class="mono">FR-303</td><td>誤報回饋機制</td><td><span class="tag p0">P0</span></td><td>誤報率 ≤ 20%（3 支實片標註集驗證）</td></tr>
+                <tr><td class="mono">FR-304</td><td>跨集角色一致性檢查</td><td><span class="tag p1">P1</span></td><td>支援 ≥ 20 鏡跨集比對</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E4</span><span class="t">審查前置自查</span><span class="c">5 項需求</span></summary>
+        <div class="body">
+          <p>解決「無法證明合規」。這是唯一能讓客戶拿去給平台看的交付物，也是定價權的來源。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-401</td><td>劇本風險預檢，標出敏感台詞、題材、情節並分級</td><td><span class="tag p0">P0</span></td><td>1 萬字劇本 20 分鐘內出清單；高風險不得漏報</td></tr>
+                <tr><td class="mono">FR-402</td><td>國內版／海外版規則分開</td><td><span class="tag p0">P0</span></td><td>同一劇本可輸出兩份不同規則的報告</td></tr>
+                <tr><td class="mono">FR-403</td><td>畫面風險提示：擦邊、版權素材、盜臉</td><td><span class="tag p0">P0</span></td><td>每項附時間碼與截圖</td></tr>
+                <tr><td class="mono">FR-404</td><td>輸出審查報告（PDF）</td><td><span class="tag p0">P0</span></td><td>含專案資訊、檢查項、結果、簽核欄與免責聲明</td></tr>
+                <tr><td class="mono">FR-405</td><td>規則庫可由內部編輯</td><td><span class="tag p1">P1</span></td><td>新增一條規則 ≤ 10 分鐘，不需改程式</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E5</span><span class="t">交付與報價工作流</span><span class="c">4 項需求</span></summary>
+        <div class="body">
+          <p>解決「只能比價」。把規範等級、交付清單、修改輪次寫進報價，讓價格差異有依據。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-501</td><td>報價單模板：依規範等級（A/B/C）給範圍與價格</td><td><span class="tag p0">P0</span></td><td>業務 10 分鐘內產出含範圍與排除項的報價單</td></tr>
+                <tr><td class="mono">FR-502</td><td>交付清單自動彙整（成片、分鏡、提示詞、資產、報告）</td><td><span class="tag p0">P0</span></td><td>一鍵打包，缺件時列出缺什麼</td></tr>
+                <tr><td class="mono">FR-503</td><td>驗收紀錄與修改輪次上限</td><td><span class="tag p0">P0</span></td><td>每案可記錄 3 輪內修改，超出需加購</td></tr>
+                <tr><td class="mono">FR-504</td><td>課程／陪跑交付物模板</td><td><span class="tag p0">P0</span></td><td>入門課、進階班、陪跑各有固定交付清單</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="sub">成功指標</div>
+    <div class="kpis rv">
+      <div class="kpi"><b>10 家</b><span>付費訂閱（6 個月）</span></div>
+      <div class="kpi"><b>≥ 60%</b><span>第二支片的資產重用率</span></div>
+      <div class="kpi"><b>−30%</b><span>客戶重工率（相對導入前）</span></div>
+      <div class="kpi"><b>0 件</b><span>因製作問題被平台退件</span></div>
+    </div>
+
+    <div class="sub">里程碑與驗收閘門</div>
+    <div class="twrap ms rv">
+      <table>
+        <thead><tr><th style="width:80px">階段</th><th style="width:100px">時間</th><th style="min-width:260px">產出</th><th style="min-width:240px">通過條件</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">M0</td><td>第 1–2 週</td><td class="name">PRD 核可、四類合約模板、報價表</td><td>三種賣法各有可寄出的文件</td></tr>
+          <tr><td class="mono">M1</td><td>第 3–8 週</td><td class="name">資產庫＋規範產生器可內部使用</td><td>用真實專案跑完建案→規範→入庫</td></tr>
+          <tr><td class="mono">M2</td><td>第 9–14 週</td><td class="name">連續性檢查 v1</td><td>3 支實片：檢出率 ≥ 80%、誤報 ≤ 20%</td></tr>
+          <tr><td class="mono">M3</td><td>第 15–20 週</td><td class="name">審查報告 v1</td><td>2 份報告實際送客戶或平台使用</td></tr>
+          <tr><td class="mono">M4</td><td>第 21–24 週</td><td class="name">報價與交付流程、課程課綱</td><td>10 家付費、8 案交付、3 支上線未補件</td></tr>
+          <tr><td class="mono">M5</td><td>第 25–26 週</td><td class="name">導入 SOP、訓練教材</td><td>新客戶 onboarding ≤ 2 天</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">待決問題（需要拍板）</div>
+    <div class="qa rv">
+      <div class="q"><span>Q1</span><p><b>市場口徑</b>：規劃書的「國內」指台灣本地、還是簡中主要市場？兩者的平台、備案與分帳規則完全不同，會直接改寫定價與合規模板。</p></div>
+      <div class="q"><span>Q2</span><p><b>主推順序</b>：是否以 Studio Kit 單一主推，其餘 12 條線暫緩掛牌？（建議：是）</p></div>
+      <div class="q"><span>Q3</span><p><b>定價基準</b>：9,800／月與 180,000／案是否先照此對外，或先做 3 家種子客戶優惠價換案例？</p></div>
+      <div class="q"><span>Q4</span><p><b>品牌歸屬</b>：掛在默墨文創（MURMUR）之下，或另立產品名對外？</p></div>
+      <div class="q"><span>Q5</span><p><b>既有資產</b>：醫院實景棚與現有角色資產，是否納入作為首批展示案例？</p></div>
+    </div>
+  </div>
+</section>
+<!-- ================= 11 商業計畫 ================= -->
+<section id="s11">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">11</div>
+      <div>
+        <h2>商業計畫：錢從哪裡來、什麼時候到</h2>
+        <p class="lede">以「客戶數 × 客單價」自下而上推算，不用市場總量比例法。所有數字為規劃推估，會隨成交價與人力配置變動。</p>
+      </div>
+    </div>
+
+    <div class="kpis rv">
+      <div class="kpi"><b>NT$ 805 萬</b><span>Y1 營收推估（2027）</span></div>
+      <div class="kpi"><b>10.8%</b><span>Y1 營業利益率</span></div>
+      <div class="kpi"><b>M5</b><span>首次單月轉正（單案驅動）</span></div>
+      <div class="kpi"><b>NT$ 175 萬</b><span>建議自籌營運資金</span></div>
+    </div>
+
+    <div class="sub">36 個月推估</div>
+    <div class="chart rv" id="chartCard">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow">Monthly revenue</div>
+          <h3 style="font-size:15px;margin-top:8px">月營收 · 36 個月</h3>
+        </div>
+        <div class="legend"><span><i style="background:#7c78ff;opacity:.6"></i>月營收</span></div>
+      </div>
+      <svg id="revChart" viewBox="0 0 1000 220" role="img" aria-label="36 個月營收長條圖"></svg>
+      <noscript><p class="small">圖表需開啟 JavaScript；數字見下方三年損益表與情境分析。</p></noscript>
+    </div>
+
+    <div class="chart rv" style="margin-top:14px">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow">Monthly EBITDA</div>
+          <h3 style="font-size:15px;margin-top:8px">月營業利益 · 損益兩平落在 M5</h3>
+        </div>
+        <div class="legend">
+          <span><i style="background:#5f8f75"></i>正</span>
+          <span><i style="background:#c8a25a"></i>負</span>
+        </div>
+      </div>
+      <svg id="ebChart" viewBox="0 0 1000 180" role="img" aria-label="36 個月營業利益長條圖"></svg>
+      <p class="small" style="margin-top:10px">M5 的轉正來自單一支 75 萬的短劇案，屬專案驅動而非結構性轉正。真正的結構性轉正，要看「訂閱＋規範案」能否覆蓋固定費用。</p>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:24px">
+      <div class="chart">
+        <div class="chart-head"><h3 style="font-size:14px">Y1 收入結構</h3><span class="eyebrow">NT$ 8.05M</span></div>
+        <div class="mix" style="margin-top:14px">
+          <div class="mix-row"><span class="lbl">精品短劇代工</span><span class="bar"><i style="width:100%"></i></span><span class="val">28.0%</span></div>
+          <div class="mix-row"><span class="lbl">風格規範＋審查</span><span class="bar"><i style="width:88%"></i></span><span class="val">24.6%</span></div>
+          <div class="mix-row"><span class="lbl">數位人代營運</span><span class="bar"><i style="width:56%"></i></span><span class="val">15.7%</span></div>
+          <div class="mix-row"><span class="lbl">IP 素材代工</span><span class="bar"><i style="width:44%"></i></span><span class="val">12.3%</span></div>
+          <div class="mix-row"><span class="lbl">專業進階班</span><span class="bar"><i style="width:30%"></i></span><span class="val">8.3%</span></div>
+          <div class="mix-row"><span class="lbl">公開入門課</span><span class="bar"><i style="width:24%"></i></span><span class="val">6.7%</span></div>
+          <div class="mix-row"><span class="lbl">工具包訂閱</span><span class="bar"><i style="width:16%;background:#c8a25a"></i></span><span class="val">4.4%</span></div>
+        </div>
+      </div>
+      <div class="chart">
+        <div class="chart-head"><h3 style="font-size:14px">三年損益</h3><span class="eyebrow">單位：萬元</span></div>
+        <div class="fin">
+          <div class="fh"></div><div class="fh n">Y1</div><div class="fh n">Y2</div><div class="fh n">Y3</div>
+          <div class="fl">營業收入</div><div class="n">805</div><div class="n">2,054</div><div class="n">2,742</div>
+          <div class="fl">變動成本</div><div class="n">78</div><div class="n">209</div><div class="n">288</div>
+          <div class="fl">營業費用</div><div class="n">640</div><div class="n">974</div><div class="n">1,263</div>
+          <div class="fl strong">EBITDA</div><div class="n strong">87</div><div class="n strong">871</div><div class="n strong">1,190</div>
+          <div class="fl">營業利益率</div><div class="n">10.8%</div><div class="n">42.4%</div><div class="n">43.4%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note warn rv" style="margin-top:18px">
+      <b>毛利率 90% 是會計分類造成的錯覺。</b>人力計在營業費用而非成本；若把製作人力計入成本，實質毛利率約 45–55%，與影視服務業常態一致。看這門生意要看 <b>EBITDA 與人力佔比</b>，不要看毛利率。
+    </div>
+
+    <div class="sub">情境分析</div>
+    <div class="twrap keep rv">
+      <table>
+        <thead>
+          <tr><th>情境</th><th class="n">Y1 營收</th><th class="n">Y1 EBITDA</th><th class="n">Y2 EBITDA</th><th class="n">Y3 EBITDA</th><th class="n">首次單月轉正</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">保守（營收 −25%）</td><td class="n">6,037,350</td><td class="n" style="color:#dcc08c">−950,284</td><td class="n">4,095,244</td><td class="n">5,767,226</td><td class="n">M5</td></tr>
+          <tr><td class="name">基準</td><td class="n">8,049,800</td><td class="n">867,616</td><td class="n">8,708,144</td><td class="n">11,900,776</td><td class="n">M5</td></tr>
+          <tr><td class="name">樂觀（營收 +15%）</td><td class="n">9,257,270</td><td class="n">1,958,356</td><td class="n">11,475,884</td><td class="n">15,580,906</td><td class="n">M5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small rv" style="margin-top:10px">固定人事 5 人約 390 萬／年，是這門生意最大的槓桿：<b>晚一個月擴編，比多接一個案子更能保護現金。</b></p>
+
+    <div class="sub">定價表</div>
+    <div class="twrap rv">
+      <table id="priceTbl">
+        <thead>
+          <tr><th style="min-width:150px">產品</th><th>單位</th><th class="n" style="min-width:110px">定價</th><th class="n">毛利率</th><th style="min-width:200px">說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Studio Kit 訂閱</td><td>月／客戶</td><td class="n">9,800</td><td class="n">~85%</td><td>含 5 席、10 個專案</td></tr>
+          <tr><td class="name">風格規範書</td><td>案</td><td class="n">180,000</td><td class="n">~75%</td><td>8–12 頁＋提示詞包＋測試圖集</td></tr>
+          <tr><td class="name">審查自查報告</td><td>案</td><td class="n">45,000</td><td class="n">~80%</td><td>可與規範書綁定</td></tr>
+          <tr><td class="name">精品短劇代工</td><td>支（8–12 分）</td><td class="n">750,000</td><td class="n">~35%</td><td>含規範、分鏡、成片、報告</td></tr>
+          <tr><td class="name">IP 素材代工</td><td>案</td><td class="n">45,000</td><td class="n">~60%</td><td>條漫／短動畫／社群素材</td></tr>
+          <tr><td class="name">數位人代營運</td><td>月／家</td><td class="n">55,000</td><td class="n">~55%</td><td>排班、字幕、精華剪輯</td></tr>
+          <tr><td class="name">顧問陪跑</td><td>8 週／期</td><td class="n">350,000</td><td class="n">~70%</td><td>流程建置與驗收</td></tr>
+          <tr><td class="name">專業進階班</td><td>人</td><td class="n">28,000</td><td class="n">~65%</td><td>12–15 人／梯</td></tr>
+          <tr><td class="name">公開入門課</td><td>人</td><td class="n">3,600</td><td class="n">~40%</td><td>定位獲客，不追毛利</td></tr>
+          <tr><td class="name">海外多語包</td><td>支</td><td class="n">380,000</td><td class="n">~40%</td><td>第二年推出</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">← 表格可左右滑動</div>
+
+    <div class="sub">營運紅線與現金流</div>
+    <div class="grid g2 rv">
+      <div class="note warn">
+        <b>紅線：代工占月營收 ≤ 40%。</b>連續兩個月超過，即暫停新接案，把人力拉回產品與資產。超過這條線，團隊就會退回接案工作室——收入還在，但壁壘沒了。
+      </div>
+      <div class="note">
+        <b>現金緩衝：3 個月固定成本（約 100 萬）。</b>平台分帳與專案尾款帳期 30–90 天；簽約 40%、交付 40%、驗收 20% 是預設付款結構。
+      </div>
+    </div>
+
+    <div class="sub">推進節奏</div>
+    <div class="twrap rv">
+      <table>
+        <thead><tr><th style="width:120px">階段</th><th style="min-width:220px">目標</th><th>關鍵動作</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">0–3 月</td><td class="name">3 家種子客戶、1 份可公開案例</td><td>四類合約模板、報價表、規範書交付</td></tr>
+          <tr><td class="mono">3–6 月</td><td class="name">10 家訂閱、8 案交付</td><td>連續性檢查上線、第一份審查報告送審</td></tr>
+          <tr><td class="mono">6–9 月</td><td class="name">訂閱占月營收 10%</td><td>進階班開兩梯、陪跑 2 案</td></tr>
+          <tr><td class="mono">9–12 月</td><td class="name">Y1 收尾、Y2 產品線預備</td><td>IP 授權試單、海外包試做</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">資金用途</div>
+    <div class="grid g3 rv">
+      <div class="card"><div class="k">週轉金</div><div class="big">100 萬</div><p>3 個月固定成本緩衝</p></div>
+      <div class="card"><div class="k">工具開發</div><div class="big">60 萬</div><p>檢查與資產庫的前 6 個月</p></div>
+      <div class="card"><div class="k">法務與模板</div><div class="big">15 萬</div><p>四類合約與授權文件</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand-mark" style="margin-bottom:12px"><span class="brand-dot"></span>MURMUR · 內容事業</div>
+        <div class="mono">AI 內容產業產品線規劃 v1.0 · 2026.12.06<br>規劃解析 / PRD / 商業計畫</div>
+      </div>
+      <div class="mono" style="text-align:right">
+        <a href="./report.pdf" style="color:#9aa1ff;border-bottom:1px solid rgba(124,120,255,.4)">完整報告 PDF ↓</a>
+        <span style="opacity:.35">&nbsp;·&nbsp;</span>
+        <a href="./docs/01-executive-summary.md">執行摘要</a>
+        <span style="opacity:.35">&nbsp;·&nbsp;</span>
+        <a href="./docs/02-prd.md">PRD</a>
+        <span style="opacity:.35">&nbsp;·&nbsp;</span>
+        <a href="./docs/03-business-plan.md">商業計畫</a><br>
+        資料來源：中國網絡視聽發展研究報告（2025／2026）、國家廣播電視總局、艾媒咨詢<br>
+        財務數字為規劃推估，非承諾；單價需以實際成交驗證
+      </div>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var D = window.DATA || {};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* ---------- nav & progress ---------- */
+  var secs = $$('main section[id]');
+  var links = $$('[data-sec]');
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog) prog.style.width = (h>0 ? Math.min(100, y/h*100) : 0) + '%';
+    var cur = secs[0] ? secs[0].id : '';
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top <= 140) cur = s.id; });
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-sec') === cur); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- scroll hints: only when the table actually overflows ---------- */
+  function syncHints(){
+    $$('.scroll-hint').forEach(function(h){
+      var t = h.previousElementSibling;
+      if(t && t.classList && t.classList.contains('twrap')){
+        h.style.display = (t.scrollWidth > t.clientWidth + 2) ? 'block' : 'none';
+      }
+    });
+  }
+  window.addEventListener('resize', syncHints);
+  window.addEventListener('load', syncHints);
+  syncHints();
+
+  /* ---------- reveal ---------- */
+  var rv = $$('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.02});
+    rv.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ rv.forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+    }); }, 60);
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- matrix filter ---------- */
+  var chips = $$('#catChips .chip');
+  var rows = $$('#matrix tbody tr');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      var cat = c.getAttribute('data-cat');
+      rows.forEach(function(r){
+        r.style.display = (cat === 'all' || r.getAttribute('data-cat') === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- scatter ---------- */
+  var dots = document.getElementById('dots');
+  var cap = document.getElementById('cap');
+  if(dots && D.rows && D.rows.length){
+    // faint grid at each score step
+    [10,30,50,70,90].forEach(function(p){
+      var v = document.createElement('span');
+      v.style.cssText = 'position:absolute;top:0;bottom:0;left:' + p + '%;width:1px;background:rgba(255,255,255,.035)';
+      var h = document.createElement('span');
+      h.style.cssText = 'position:absolute;left:0;right:0;bottom:' + p + '%;height:1px;background:rgba(255,255,255,.035)';
+      dots.parentNode.appendChild(v); dots.parentNode.appendChild(h);
+    });
+    var groups = {};
+    D.rows.forEach(function(r){
+      var k = r.s[0] + '-' + r.s[2];
+      (groups[k] = groups[k] || []).push(r);
+    });
+    Object.keys(groups).forEach(function(k){
+      var g = groups[k], n = g.length;
+      g.forEach(function(r, i){
+        var x = (r.s[0] - 0.5) / 5 * 100;
+        var y = (r.s[2] - 0.5) / 5 * 100;
+        var el = document.createElement('button');
+        el.className = 'pt ' + r.tier.toLowerCase();
+        el.type = 'button';
+        var extraX = 0, extraY = 0;
+        if(n > 1){
+          var ang = (i / n) * Math.PI * 2;
+          extraX = Math.cos(ang) * 11;
+          extraY = Math.sin(ang) * 11;
+        }
+        el.style.left = 'calc(' + x + '% + ' + extraX + 'px)';
+        el.style.bottom = 'calc(' + y + '% + ' + extraY + 'px)';
+        var sz = 9 + (r.score - 2.3) / (4.7 - 2.3) * 7;
+        el.style.width = sz + 'px'; el.style.height = sz + 'px';
+        el.setAttribute('aria-label', r.name);
+        el.addEventListener('mouseenter', function(){ show(r); });
+        el.addEventListener('focus', function(){ show(r); });
+        dots.appendChild(el);
+      });
+    });
+    function show(r){
+      cap.innerHTML = '<b>#' + r.rank + ' ' + r.name + '</b> · ' + r.tier + ' ' + r.score.toFixed(2) +
+        '　<span style="color:var(--t4)">現金流 ' + r.s[0] + ' · 資產 ' + r.s[2] + ' · 交付 ' + r.s[3] + '</span>';
+    }
+    dots.addEventListener('mouseleave', function(){
+      cap.textContent = '將游標移到點上，看產品線與分數。';
+    });
+  }
+
+  /* ---------- charts ---------- */
+  var M = D.months || [];
+  function el(tag, attrs){
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function drawBars(svgId, key, H, colorPos, colorNeg, opts){
+    var svg = document.getElementById(svgId);
+    if(!svg || !M.length) return;
+    var W = 1000, left = 8, right = 8, top = 12, bot = 26;
+    var step = (W - left - right) / M.length;
+    var bw = Math.max(6, step - 5);
+    var max = 0, min = 0;
+    M.forEach(function(m){ max = Math.max(max, m[key]); min = Math.min(min, m[key]); });
+    var mid = H - bot;
+    var upSpan = mid - top, dnSpan = key === 'ebitda' ? 24 : 0;
+    var scale = function(v){ return v >= 0 ? mid - (v / max) * upSpan : mid + (Math.abs(v) / Math.abs(min || 1)) * dnSpan; };
+    // year separators
+    [12, 24].forEach(function(i){
+      var x = left + i * step;
+      svg.appendChild(el('line', {x1:x, y1:top, x2:x, y2:H-bot, stroke:'rgba(255,255,255,.10)', 'stroke-dasharray':'2 4'}));
+    });
+    M.forEach(function(m, i){
+      var v = m[key];
+      var x = left + i * step + (step - bw) / 2;
+      var y = scale(v), h = Math.abs(mid - y);
+      var col = v >= 0 ? colorPos : colorNeg;
+      if(key === 'rev') col = '#7c78ff';
+      svg.appendChild(el('rect', {
+        x:x, y:Math.min(y, mid), width:bw, height:Math.max(1.5, h),
+        fill:col, opacity: key === 'rev' ? 0.62 : 0.85, rx:1.5
+      }));
+    });
+    // baseline
+    svg.appendChild(el('line', {x1:left, y1:mid, x2:W-right, y2:mid, stroke:'rgba(255,255,255,.18)'}));
+    // year labels
+    ['Y1 2027','Y2 2028','Y3 2029'].forEach(function(t, i){
+      var tx = el('text', {x: left + (i + 0.5) * 12 * step, y: H - 8, fill:'#5f646d', 'font-size':'11',
+        'font-family':'JetBrains Mono, monospace', 'text-anchor':'middle'});
+      tx.textContent = t;
+      svg.appendChild(tx);
+    });
+    // max label
+    var ml = el('text', {x: W - right, y: top + 8, fill:'#5f646d', 'font-size':'10', 'text-anchor':'end',
+      'font-family':'JetBrains Mono, monospace'});
+    ml.textContent = (max / 1000000).toFixed(1) + 'M';
+    svg.appendChild(ml);
+  }
+  drawBars('revChart', 'rev', 220, '#7c78ff', '#c8a25a', {});
+  drawBars('ebChart', 'ebitda', 180, '#5f8f75', '#c8a25a', {});
+})();
+</script>
+</body>
+</html>

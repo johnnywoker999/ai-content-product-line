@@ -1,0 +1,206 @@
+<!-- ================= 10 PRD ================= -->
+<section id="s10">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">10</div>
+      <div>
+        <h2>PRD：一個產品，三種賣法</h2>
+        <p class="lede">17 條產品線裡，評分最高的五項其實是同一條能力棧的三個介面。合併成 Studio Kit，並定義可驗收的範圍。</p>
+      </div>
+    </div>
+
+    <div class="doc-strip rv">
+      <div><span>文件版本</span><b>v1.0</b></div>
+      <div><span>狀態</span><b>待核可</b></div>
+      <div><span>範圍</span><b>第一梯 0–6 個月</b></div>
+      <div><span>北極星</span><b>每月通過驗收的集數</b></div>
+    </div>
+
+    <div class="sub">產品定位</div>
+    <p class="lede rv" style="color:var(--t1);font-size:18px;max-width:58ch">Studio Kit 不是生成工具，是<b>製作過程的作業系統</b>——它管的不是生成得多漂亮，而是「這一集能不能被驗收、下一集能不能更快」。</p>
+
+    <div class="stack rv">
+      <div class="stack-row"><div class="sl">風格規範</div><div class="sd">知道要長什麼樣：色彩、光線、鏡頭、材質、人物規則</div></div>
+      <div class="stack-row"><div class="sl">資產庫＋檢查</div><div class="sd">確定每一鏡都一樣：版本、授權標籤、連續性檢查</div></div>
+      <div class="stack-row"><div class="sl">審查＋交付</div><div class="sd">證明做得到：風險預檢、報告、交付包、驗收紀錄</div></div>
+      <div class="stack-row"><div class="sl">陪跑</div><div class="sd">教會別人也做得到：流程建置、SOP、驗收</div></div>
+    </div>
+
+    <div class="sub">三種賣法</div>
+    <div class="grid g3 rv">
+      <div class="card price">
+        <div class="k">訂閱</div>
+        <div class="big">NT$ 9,800<small>／月／客戶</small></div>
+        <h3>Studio Kit 工作台</h3>
+        <p>資產庫、規範版本、連續性檢查、審查報告。含 5 席、10 個專案。定位：低於一名初階剪輯的月薪。</p>
+        <div class="pmeta"><span>毛利率 ~85%</span><span>Y1 目標 10 家</span></div>
+      </div>
+      <div class="card price">
+        <div class="k">專案</div>
+        <div class="big">NT$ 180,000<small>／案</small></div>
+        <h3>規範書＋審查報告</h3>
+        <p>8–12 頁規範書、提示詞包、測試圖集、檢查清單；審查報告可加購 45,000。交付週期 ≤ 3 週。</p>
+        <div class="pmeta"><span>毛利率 ~75%</span><span>Y1 目標 11 案</span></div>
+      </div>
+      <div class="card price">
+        <div class="k">陪跑</div>
+        <div class="big">NT$ 350,000<small>／8 週</small></div>
+        <h3>流程建置與驗收</h3>
+        <p>協助搭建製作流程、定義美學規範、建立審查機制，最後以一支實片驗收。</p>
+        <div class="pmeta"><span>毛利率 ~70%</span><span>Y1 目標 2 期</span></div>
+      </div>
+    </div>
+
+    <div class="sub">範圍</div>
+    <div class="grid g2 rv">
+      <div class="card">
+        <div class="k" style="color:var(--ok)">In scope · MVP</div>
+        <ul class="plain" style="margin-top:10px">
+          <li>M1 資產庫：人物卡、場景、道具、配音樣本、版本與授權標籤</li>
+          <li>M2 風格規範：規範書 → 提示詞包 → 測試圖集 → 檢查清單</li>
+          <li>M3 連續性檢查：光源、膚色、道具、人物長相</li>
+          <li>M4 審查自查：劇本風險、畫面風險、報告輸出</li>
+          <li>M5 交付流程：報價、交付清單、驗收紀錄</li>
+          <li>M6 服務與課程：規範案、陪跑、入門課、進階班</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k" style="color:var(--warn)">Out of scope · 本版不做</div>
+        <ul class="plain" style="margin-top:10px">
+          <li>不做端到端生成模型、不訓練基礎模型</li>
+          <li>不做面向一般消費者的 C 端產品</li>
+          <li>不做自動剪輯成片（僅出分鏡／預演／檢查）</li>
+          <li>不出法律意見；報告定位為送審輔助材料</li>
+          <li>海外多語配音全鏈列 P1（第二梯）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">功能需求與驗收條件</div>
+    <div class="epics rv">
+      <details open>
+        <summary><span class="id">E1</span><span class="t">專案與資產庫</span><span class="c">5 項需求</span></summary>
+        <div class="body">
+          <p>解決「每鏡重做、資產不能複用」。這是所有其他功能的地基。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-101</td><td>建立專案，綁定客戶、劇本版本、交付期限</td><td><span class="tag p0">P0</span></td><td>新專案 3 分鐘內建立完成，必填欄位檢核有效</td></tr>
+                <tr><td class="mono">FR-102</td><td>資產入庫：人物卡／場景／道具／配音樣本</td><td><span class="tag p0">P0</span></td><td>單批 50 個資產上傳成功，失敗項目有清單</td></tr>
+                <tr><td class="mono">FR-103</td><td>版本控管：每次修改保留版本與修改人</td><td><span class="tag p0">P0</span></td><td>可回溯任一資產 v1..vN 並一鍵還原</td></tr>
+                <tr><td class="mono">FR-104</td><td>授權標籤：可商用／可海外／限案／待確認</td><td><span class="tag p0">P0</span></td><td>標籤完整率 100%，缺標籤即阻擋匯出</td></tr>
+                <tr><td class="mono">FR-105</td><td>跨專案搜尋（角色名、場景類型、道具）</td><td><span class="tag p1">P1</span></td><td>1,000 筆資產下搜尋 &lt; 1 秒</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E2</span><span class="t">風格規範產生器</span><span class="c">4 項需求</span></summary>
+        <div class="body">
+          <p>解決「品質無法報價」。規範書是報價的依據，也是客戶簽認的對象。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-201</td><td>由範例圖＋關鍵詞產出規範書（色彩、光線、鏡頭、材質、人物規則）</td><td><span class="tag p0">P0</span></td><td>4 小時內完成 8–12 頁，含 5 組對照圖</td></tr>
+                <tr><td class="mono">FR-202</td><td>自動生成可複製的提示詞包（正／負向）</td><td><span class="tag p0">P0</span></td><td>與規範書章節一一對應，缺項為 0</td></tr>
+                <tr><td class="mono">FR-203</td><td>測試圖集與開拍前檢查清單</td><td><span class="tag p0">P0</span></td><td>清單 ≥ 12 項，每項有判定標準與範例</td></tr>
+                <tr><td class="mono">FR-204</td><td>規範版本鎖定：客戶簽認後凍結</td><td><span class="tag p0">P0</span></td><td>凍結後修改產生 v+1 並留簽認紀錄</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E3</span><span class="t">連續性檢查</span><span class="c">4 項需求</span></summary>
+        <div class="body">
+          <p>解決「角色漂移」。技術路線為規則＋視覺模型輔助，輸出必須可人工覆核，不把誤判當結論。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-301</td><td>同場景多鏡比對光源方向、色溫、膚色、道具、人物特徵</td><td><span class="tag p0">P0</span></td><td>12 鏡批次 ≤ 5 分鐘，每項給「通過／疑似／不通過」與依據</td></tr>
+                <tr><td class="mono">FR-302</td><td>問題標記與重生成清單</td><td><span class="tag p0">P0</span></td><td>每項含鏡號、區域截圖、建議修正提示詞</td></tr>
+                <tr><td class="mono">FR-303</td><td>誤報回饋機制</td><td><span class="tag p0">P0</span></td><td>誤報率 ≤ 20%（3 支實片標註集驗證）</td></tr>
+                <tr><td class="mono">FR-304</td><td>跨集角色一致性檢查</td><td><span class="tag p1">P1</span></td><td>支援 ≥ 20 鏡跨集比對</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E4</span><span class="t">審查前置自查</span><span class="c">5 項需求</span></summary>
+        <div class="body">
+          <p>解決「無法證明合規」。這是唯一能讓客戶拿去給平台看的交付物，也是定價權的來源。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-401</td><td>劇本風險預檢，標出敏感台詞、題材、情節並分級</td><td><span class="tag p0">P0</span></td><td>1 萬字劇本 20 分鐘內出清單；高風險不得漏報</td></tr>
+                <tr><td class="mono">FR-402</td><td>國內版／海外版規則分開</td><td><span class="tag p0">P0</span></td><td>同一劇本可輸出兩份不同規則的報告</td></tr>
+                <tr><td class="mono">FR-403</td><td>畫面風險提示：擦邊、版權素材、盜臉</td><td><span class="tag p0">P0</span></td><td>每項附時間碼與截圖</td></tr>
+                <tr><td class="mono">FR-404</td><td>輸出審查報告（PDF）</td><td><span class="tag p0">P0</span></td><td>含專案資訊、檢查項、結果、簽核欄與免責聲明</td></tr>
+                <tr><td class="mono">FR-405</td><td>規則庫可由內部編輯</td><td><span class="tag p1">P1</span></td><td>新增一條規則 ≤ 10 分鐘，不需改程式</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="id">E5</span><span class="t">交付與報價工作流</span><span class="c">4 項需求</span></summary>
+        <div class="body">
+          <p>解決「只能比價」。把規範等級、交付清單、修改輪次寫進報價，讓價格差異有依據。</p>
+          <div class="twrap">
+            <table>
+              <thead><tr><th style="width:70px">ID</th><th style="min-width:230px">需求</th><th style="width:60px">優先</th><th style="min-width:240px">驗收條件</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FR-501</td><td>報價單模板：依規範等級（A/B/C）給範圍與價格</td><td><span class="tag p0">P0</span></td><td>業務 10 分鐘內產出含範圍與排除項的報價單</td></tr>
+                <tr><td class="mono">FR-502</td><td>交付清單自動彙整（成片、分鏡、提示詞、資產、報告）</td><td><span class="tag p0">P0</span></td><td>一鍵打包，缺件時列出缺什麼</td></tr>
+                <tr><td class="mono">FR-503</td><td>驗收紀錄與修改輪次上限</td><td><span class="tag p0">P0</span></td><td>每案可記錄 3 輪內修改，超出需加購</td></tr>
+                <tr><td class="mono">FR-504</td><td>課程／陪跑交付物模板</td><td><span class="tag p0">P0</span></td><td>入門課、進階班、陪跑各有固定交付清單</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="sub">成功指標</div>
+    <div class="kpis rv">
+      <div class="kpi"><b>10 家</b><span>付費訂閱（6 個月）</span></div>
+      <div class="kpi"><b>≥ 60%</b><span>第二支片的資產重用率</span></div>
+      <div class="kpi"><b>−30%</b><span>客戶重工率（相對導入前）</span></div>
+      <div class="kpi"><b>0 件</b><span>因製作問題被平台退件</span></div>
+    </div>
+
+    <div class="sub">里程碑與驗收閘門</div>
+    <div class="twrap ms rv">
+      <table>
+        <thead><tr><th style="width:80px">階段</th><th style="width:100px">時間</th><th style="min-width:260px">產出</th><th style="min-width:240px">通過條件</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">M0</td><td>第 1–2 週</td><td class="name">PRD 核可、四類合約模板、報價表</td><td>三種賣法各有可寄出的文件</td></tr>
+          <tr><td class="mono">M1</td><td>第 3–8 週</td><td class="name">資產庫＋規範產生器可內部使用</td><td>用真實專案跑完建案→規範→入庫</td></tr>
+          <tr><td class="mono">M2</td><td>第 9–14 週</td><td class="name">連續性檢查 v1</td><td>3 支實片：檢出率 ≥ 80%、誤報 ≤ 20%</td></tr>
+          <tr><td class="mono">M3</td><td>第 15–20 週</td><td class="name">審查報告 v1</td><td>2 份報告實際送客戶或平台使用</td></tr>
+          <tr><td class="mono">M4</td><td>第 21–24 週</td><td class="name">報價與交付流程、課程課綱</td><td>10 家付費、8 案交付、3 支上線未補件</td></tr>
+          <tr><td class="mono">M5</td><td>第 25–26 週</td><td class="name">導入 SOP、訓練教材</td><td>新客戶 onboarding ≤ 2 天</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">待決問題（需要拍板）</div>
+    <div class="qa rv">
+      <div class="q"><span>Q1</span><p><b>市場口徑</b>：規劃書的「國內」指台灣本地、還是簡中主要市場？兩者的平台、備案與分帳規則完全不同，會直接改寫定價與合規模板。</p></div>
+      <div class="q"><span>Q2</span><p><b>主推順序</b>：是否以 Studio Kit 單一主推，其餘 12 條線暫緩掛牌？（建議：是）</p></div>
+      <div class="q"><span>Q3</span><p><b>定價基準</b>：9,800／月與 180,000／案是否先照此對外，或先做 3 家種子客戶優惠價換案例？</p></div>
+      <div class="q"><span>Q4</span><p><b>品牌歸屬</b>：掛在默墨文創（MURMUR）之下，或另立產品名對外？</p></div>
+      <div class="q"><span>Q5</span><p><b>既有資產</b>：醫院實景棚與現有角色資產，是否納入作為首批展示案例？</p></div>
+    </div>
+  </div>
+</section>

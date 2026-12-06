@@ -1,0 +1,1118 @@
+{
+ "rows": [
+  {
+   "name": "視覺風格規範、前置自查工具",
+   "cat": "配套風控",
+   "s": [
+    5,
+    5,
+    5,
+    4,
+    4
+   ],
+   "score": 4.7,
+   "rank": 1,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "劇組 B 端生產工具包",
+   "cat": "精品影視開發",
+   "s": [
+    4,
+    5,
+    5,
+    4,
+    5
+   ],
+   "score": 4.55,
+   "rank": 2,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "顧問陪跑包",
+   "cat": "課程＆陪跑",
+   "s": [
+    4,
+    5,
+    4,
+    4,
+    4
+   ],
+   "score": 4.2,
+   "rank": 3,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "專業進階班",
+   "cat": "課程＆陪跑",
+   "s": [
+    4,
+    5,
+    3,
+    4,
+    4
+   ],
+   "score": 4.0,
+   "rank": 4,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "公開入門引流課程",
+   "cat": "課程＆陪跑",
+   "s": [
+    5,
+    3,
+    2,
+    5,
+    4
+   ],
+   "score": 3.85,
+   "rank": 5,
+   "tier": "P0",
+   "start": "M1–M3"
+  },
+  {
+   "name": "IP 衍生自動化內容",
+   "cat": "IP 生態",
+   "s": [
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "score": 3.8,
+   "rank": 6,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "IP 周邊自動化開發",
+   "cat": "IP 生態",
+   "s": [
+    4,
+    3,
+    2,
+    5,
+    4
+   ],
+   "score": 3.55,
+   "rank": 7,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "數位人直播系統＋代營運",
+   "cat": "數位人＆直播",
+   "s": [
+    4,
+    4,
+    3,
+    3,
+    3
+   ],
+   "score": 3.5,
+   "rank": 8,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "原創虛擬人物 IP 營運",
+   "cat": "IP 生態",
+   "s": [
+    2,
+    4,
+    5,
+    3,
+    4
+   ],
+   "score": 3.45,
+   "rank": 9,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "數位分身授權、動作庫定製",
+   "cat": "數位人＆直播",
+   "s": [
+    3,
+    4,
+    5,
+    2,
+    3
+   ],
+   "score": 3.45,
+   "rank": 10,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "品牌商業內容代工",
+   "cat": "垂直生活應用",
+   "s": [
+    4,
+    3,
+    2,
+    4,
+    4
+   ],
+   "score": 3.4,
+   "rank": 11,
+   "tier": "P1",
+   "start": "M4–M9"
+  },
+  {
+   "name": "海外選題／在地化／多語代工",
+   "cat": "出海專線",
+   "s": [
+    3,
+    4,
+    3,
+    3,
+    3
+   ],
+   "score": 3.2,
+   "rank": 12,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "萌寵配套 AI 服務",
+   "cat": "垂直生活應用",
+   "s": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "score": 3.0,
+   "rank": 13,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "命理輔助工具、民俗內容",
+   "cat": "垂直生活應用",
+   "s": [
+    3,
+    4,
+    2,
+    4,
+    2
+   ],
+   "score": 3.0,
+   "rank": 14,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "人格對話套件、互動劇本包",
+   "cat": "機器人＆機器寵物",
+   "s": [
+    1,
+    5,
+    4,
+    2,
+    4
+   ],
+   "score": 3.0,
+   "rank": 15,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "合規 AI 精品短劇、連續影集",
+   "cat": "精品影視開發",
+   "s": [
+    2,
+    3,
+    4,
+    2,
+    3
+   ],
+   "score": 2.75,
+   "rank": 16,
+   "tier": "P2",
+   "start": "M10+"
+  },
+  {
+   "name": "互動影游／VR 沉浸劇、文旅虛擬劇",
+   "cat": "精品影視開發",
+   "s": [
+    1,
+    3,
+    4,
+    1,
+    3
+   ],
+   "score": 2.3,
+   "rank": 17,
+   "tier": "P2",
+   "start": "M10+"
+  }
+ ],
+ "months": [
+  {
+   "m": 1,
+   "y": 1,
+   "rev": 0,
+   "rev_by": {
+    "tool": 0,
+    "audit": 0,
+    "drama": 0,
+    "ipasset": 0,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 0,
+   "opex": 480000,
+   "ebitda": -480000
+  },
+  {
+   "m": 2,
+   "y": 1,
+   "rev": 279800,
+   "rev_by": {
+    "tool": 9800,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 32400,
+   "opex": 502384,
+   "ebitda": -254984
+  },
+  {
+   "m": 3,
+   "y": 1,
+   "rev": 424800,
+   "rev_by": {
+    "tool": 9800,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 55000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 39000,
+   "opex": 513984,
+   "ebitda": -128184
+  },
+  {
+   "m": 4,
+   "y": 1,
+   "rev": 344600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 55000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 39000,
+   "opex": 507568,
+   "ebitda": -201968
+  },
+  {
+   "m": 5,
+   "y": 1,
+   "rev": 1184600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 180000,
+    "drama": 750000,
+    "ipasset": 90000,
+    "avatar": 55000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 129000,
+   "opex": 574768,
+   "ebitda": 480832
+  },
+  {
+   "m": 6,
+   "y": 1,
+   "rev": 745400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 336000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 45600,
+   "opex": 539632,
+   "ebitda": 160168
+  },
+  {
+   "m": 7,
+   "y": 1,
+   "rev": 499400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 110000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 45600,
+   "opex": 519952,
+   "ebitda": -66152
+  },
+  {
+   "m": 8,
+   "y": 1,
+   "rev": 1169200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 180000,
+    "drama": 750000,
+    "ipasset": 90000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 135600,
+   "opex": 573536,
+   "ebitda": 460064
+  },
+  {
+   "m": 9,
+   "y": 1,
+   "rev": 564200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 165000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 52200,
+   "opex": 525136,
+   "ebitda": -13136
+  },
+  {
+   "m": 10,
+   "y": 1,
+   "rev": 484000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 165000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 52200,
+   "opex": 518720,
+   "ebitda": -86920
+  },
+  {
+   "m": 11,
+   "y": 1,
+   "rev": 1715000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 180000,
+    "drama": 750000,
+    "ipasset": 90000,
+    "avatar": 220000,
+    "course1": 90000,
+    "course2": 336000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 148800,
+   "opex": 617200,
+   "ebitda": 949000
+  },
+  {
+   "m": 12,
+   "y": 1,
+   "rev": 638800,
+   "rev_by": {
+    "tool": 58800,
+    "audit": 180000,
+    "drama": 0,
+    "ipasset": 90000,
+    "avatar": 220000,
+    "course1": 90000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 0
+   },
+   "cogs": 58800,
+   "opex": 531104,
+   "ebitda": 48896
+  },
+  {
+   "m": 13,
+   "y": 2,
+   "rev": 660000,
+   "rev_by": {
+    "tool": 0,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 79200,
+   "opex": 727800,
+   "ebitda": -147000
+  },
+  {
+   "m": 14,
+   "y": 2,
+   "rev": 689400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 79200,
+   "opex": 730152,
+   "ebitda": -119952
+  },
+  {
+   "m": 15,
+   "y": 2,
+   "rev": 2407400,
+   "rev_by": {
+    "tool": 29400,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 110000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 272400,
+   "opex": 867592,
+   "ebitda": 1267408
+  },
+  {
+   "m": 16,
+   "y": 2,
+   "rev": 1239000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 92400,
+   "opex": 774120,
+   "ebitda": 372480
+  },
+  {
+   "m": 17,
+   "y": 2,
+   "rev": 819000,
+   "rev_by": {
+    "tool": 49000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 92400,
+   "opex": 740520,
+   "ebitda": -13920
+  },
+  {
+   "m": 18,
+   "y": 2,
+   "rev": 2816400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 220000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 250000,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 285600,
+   "opex": 900312,
+   "ebitda": 1630488
+  },
+  {
+   "m": 19,
+   "y": 2,
+   "rev": 1338400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 380000,
+    "pet": 120000
+   },
+   "cogs": 151200,
+   "opex": 782072,
+   "ebitda": 405128
+  },
+  {
+   "m": 20,
+   "y": 2,
+   "rev": 1398000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 105600,
+   "opex": 786840,
+   "ebitda": 505560
+  },
+  {
+   "m": 21,
+   "y": 2,
+   "rev": 2751000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 385000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 305400,
+   "opex": 895080,
+   "ebitda": 1550520
+  },
+  {
+   "m": 22,
+   "y": 2,
+   "rev": 1172400,
+   "rev_by": {
+    "tool": 127400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 385000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 125400,
+   "opex": 768792,
+   "ebitda": 278208
+  },
+  {
+   "m": 23,
+   "y": 2,
+   "rev": 1662400,
+   "rev_by": {
+    "tool": 127400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 180000,
+    "avatar": 495000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 380000,
+    "pet": 120000
+   },
+   "cogs": 184200,
+   "opex": 807992,
+   "ebitda": 670208
+  },
+  {
+   "m": 24,
+   "y": 2,
+   "rev": 3589800,
+   "rev_by": {
+    "tool": 156800,
+    "audit": 360000,
+    "drama": 1500000,
+    "ipasset": 180000,
+    "avatar": 495000,
+    "course1": 108000,
+    "course2": 420000,
+    "license": 250000,
+    "overseas": 0,
+    "pet": 120000
+   },
+   "cogs": 318600,
+   "opex": 962184,
+   "ebitda": 2309016
+  },
+  {
+   "m": 25,
+   "y": 3,
+   "rev": 870000,
+   "rev_by": {
+    "tool": 0,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 104400,
+   "opex": 939600,
+   "ebitda": -174000
+  },
+  {
+   "m": 26,
+   "y": 3,
+   "rev": 3139600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 0,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 374400,
+   "opex": 1121168,
+   "ebitda": 1644032
+  },
+  {
+   "m": 27,
+   "y": 3,
+   "rev": 2367600,
+   "rev_by": {
+    "tool": 19600,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 110000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 500000,
+    "overseas": 760000,
+    "pet": 240000
+   },
+   "cogs": 208800,
+   "opex": 1059408,
+   "ebitda": 1099392
+  },
+  {
+   "m": 28,
+   "y": 3,
+   "rev": 1439200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 117600,
+   "opex": 985136,
+   "ebitda": 336464
+  },
+  {
+   "m": 29,
+   "y": 3,
+   "rev": 3269200,
+   "rev_by": {
+    "tool": 39200,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 110000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 387600,
+   "opex": 1131536,
+   "ebitda": 1750064
+  },
+  {
+   "m": 30,
+   "y": 3,
+   "rev": 1256800,
+   "rev_by": {
+    "tool": 58800,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 220000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 130800,
+   "opex": 970544,
+   "ebitda": 155456
+  },
+  {
+   "m": 31,
+   "y": 3,
+   "rev": 1908800,
+   "rev_by": {
+    "tool": 58800,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 760000,
+    "pet": 240000
+   },
+   "cogs": 222000,
+   "opex": 1022704,
+   "ebitda": 664096
+  },
+  {
+   "m": 32,
+   "y": 3,
+   "rev": 3838400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 220000,
+    "course1": 0,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 400800,
+   "opex": 1177072,
+   "ebitda": 2260528
+  },
+  {
+   "m": 33,
+   "y": 3,
+   "rev": 1831400,
+   "rev_by": {
+    "tool": 78400,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 275000,
+    "course1": 108000,
+    "course2": 0,
+    "license": 500000,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 137400,
+   "opex": 1016512,
+   "ebitda": 677488
+  },
+  {
+   "m": 34,
+   "y": 3,
+   "rev": 1243000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 275000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 137400,
+   "opex": 969440,
+   "ebitda": 136160
+  },
+  {
+   "m": 35,
+   "y": 3,
+   "rev": 4363000,
+   "rev_by": {
+    "tool": 98000,
+    "audit": 360000,
+    "drama": 2250000,
+    "ipasset": 270000,
+    "avatar": 385000,
+    "course1": 0,
+    "course2": 0,
+    "license": 0,
+    "overseas": 760000,
+    "pet": 240000
+   },
+   "cogs": 511800,
+   "opex": 1219040,
+   "ebitda": 2632160
+  },
+  {
+   "m": 36,
+   "y": 3,
+   "rev": 1890800,
+   "rev_by": {
+    "tool": 107800,
+    "audit": 360000,
+    "drama": 0,
+    "ipasset": 270000,
+    "avatar": 385000,
+    "course1": 108000,
+    "course2": 420000,
+    "license": 0,
+    "overseas": 0,
+    "pet": 240000
+   },
+   "cogs": 150600,
+   "opex": 1021264,
+   "ebitda": 718936
+  }
+ ],
+ "years": {
+  "1": {
+   "rev": 8049800,
+   "cogs": 778200,
+   "opex": 6403984,
+   "ebitda": 867616,
+   "gm": 90.3,
+   "ebitda_margin": 10.8
+  },
+  "2": {
+   "rev": 20543200,
+   "cogs": 2091600,
+   "opex": 9743456,
+   "ebitda": 8708144,
+   "gm": 89.8,
+   "ebitda_margin": 42.4
+  },
+  "3": {
+   "rev": 27417800,
+   "cogs": 2883600,
+   "opex": 12633424,
+   "ebitda": 11900776,
+   "gm": 89.5,
+   "ebitda_margin": 43.4
+  }
+ },
+ "price": {
+  "tool": 9800,
+  "audit": 180000,
+  "drama": 750000,
+  "ipasset": 45000,
+  "avatar": 55000,
+  "course1": 3600,
+  "course2": 28000,
+  "license": 250000,
+  "overseas": 380000,
+  "pet": 60000
+ },
+ "cost": {
+  "headcount": {
+   "1": 5,
+   "2": 8,
+   "3": 11
+  },
+  "salary": 65000,
+  "cogs_rate": 0.12,
+  "software": 40000,
+  "marketing": 0.08,
+  "rent": 60000,
+  "capex": 25000,
+  "admin": 30000
+ },
+ "breakeven_month": 5,
+ "y1_by": {
+  "tool": 352800,
+  "audit": 1980000,
+  "drama": 2250000,
+  "ipasset": 990000,
+  "avatar": 1265000,
+  "course1": 540000,
+  "course2": 672000,
+  "license": 0,
+  "overseas": 0,
+  "pet": 0
+ },
+ "scenarios": {
+  "保守": {
+   "1": {
+    "rev": 6037350,
+    "ebitda": -950284,
+    "margin": -15.7,
+    "fixed_opex": 5760000
+   },
+   "2": {
+    "rev": 15407400,
+    "ebitda": 4095244,
+    "margin": 26.6,
+    "fixed_opex": 8100000
+   },
+   "3": {
+    "rev": 20563350,
+    "ebitda": 5767226,
+    "margin": 28.0,
+    "fixed_opex": 10440000
+   }
+  },
+  "基準": {
+   "1": {
+    "rev": 8049800,
+    "ebitda": 867616,
+    "margin": 10.8,
+    "fixed_opex": 5760000
+   },
+   "2": {
+    "rev": 20543200,
+    "ebitda": 8708144,
+    "margin": 42.4,
+    "fixed_opex": 8100000
+   },
+   "3": {
+    "rev": 27417800,
+    "ebitda": 11900776,
+    "margin": 43.4,
+    "fixed_opex": 10440000
+   }
+  },
+  "樂觀": {
+   "1": {
+    "rev": 9257270,
+    "ebitda": 1958356,
+    "margin": 21.2,
+    "fixed_opex": 5760000
+   },
+   "2": {
+    "rev": 23624680,
+    "ebitda": 11475884,
+    "margin": 48.6,
+    "fixed_opex": 8100000
+   },
+   "3": {
+    "rev": 31530470,
+    "ebitda": 15580906,
+    "margin": 49.4,
+    "fixed_opex": 10440000
+   }
+  }
+ },
+ "scenario_first_pos": {
+  "保守": 5,
+  "基準": 5,
+  "樂觀": 5
+ },
+ "assumptions": {
+  "currency": "NT$",
+  "period": "Y1=2027、Y2=2028、Y3=2029（會計年度自 1 月起算）",
+  "note": "全部為規劃推估，非承諾；單價需以實際報價與成交驗證。"
+ }
+}

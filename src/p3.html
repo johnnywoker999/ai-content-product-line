@@ -1,0 +1,281 @@
+<!-- ================= 04 優先序 ================= -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>優先序不是直覺，是加權評分</h2>
+        <p class="lede">五個維度、各自 1–5 分：現金流速度 30%、毛利潛力 20%、資產複用 20%、交付可控 15%、風險可控 15%。難度與風險已反向計分（5 分＝最可控），所以分數越高＝越該現在做。</p>
+      </div>
+    </div>
+
+    <div class="map rv">
+      <div class="map-head">
+        <div>
+          <div class="eyebrow">Portfolio map</div>
+          <h3 style="font-size:16px;margin-top:8px">現金流速度 × 資產複用</h3>
+        </div>
+        <div class="legend" style="margin:0">
+          <span><i style="background:#7c78ff"></i>P0 現在做</span>
+          <span><i style="background:#5f8f75"></i>P1 4–9 月</span>
+          <span><i style="background:#767b85"></i>P2 10 月後</span>
+        </div>
+      </div>
+      <div class="plot" id="plot">
+        <span class="qx"></span><span class="qy"></span>
+        <span class="q" style="right:8px;top:6px">甜蜜點</span>
+        <span class="q" style="right:8px;bottom:6px">現金流工具</span>
+        <span class="q" style="left:8px;top:6px">慢熱資產</span>
+        <span class="q" style="left:8px;bottom:6px">暫緩</span>
+        <div id="dots"></div>
+      </div>
+      <div class="map-cap" id="cap">將游標移到點上，看產品線與分數。</div>
+      <noscript><div class="map-cap">互動圖表需開啟 JavaScript；完整分數見下方評分表。</div></noscript>
+      <div class="map-foot">
+        <span>x → 現金流速度</span><span>y ↑ 資產複用</span><span>點大小＝加權分</span>
+      </div>
+    </div>
+
+    <div class="sub">三個關鍵重排</div>
+    <div class="grid g3 rv">
+      <div class="card">
+        <div class="k">重排 01</div>
+        <h3>第一梯 5 項，只有 3 項留在 P0</h3>
+        <p>「IP 素材代工」與「數位人代營運」降為 P1。它們是用人力換現金，能補收入但不解決瓶頸——在沒有工具的情況下擴張，只會把重工率一起放大。</p>
+      </div>
+      <div class="card">
+        <div class="k">重排 02</div>
+        <h3>自有精品劇排在第 16 名</h3>
+        <p>不是不做，是必須等工具鏈與資產庫完成。否則每支片的成本結構，跟現在的自由接案工作室沒有差別——高回報、但沒有壁壘。</p>
+      </div>
+      <div class="card">
+        <div class="k">重排 03</div>
+        <h3>評分第一與第二是同一件事</h3>
+        <p>規範（4.70）與工具包（4.55）共用同一套資產庫與提示詞包。應該合併成一個產品，而不是兩條各自要人、要預算的業務線。</p>
+      </div>
+    </div>
+
+    <div class="note warn rv" style="margin-top:18px">
+      <b>一個必須說清楚的張力。</b>短劇代工占 Y1 營收 28%，優先序卻排第 16。這不是矛盾：<b>代工是營收容器，規範與工具是利潤與壁壘。</b>客戶現在願意付錢的是「幫我做完這支片」，不是「賣我一套流程」。所以策略是用代工養產品、用產品壓代工成本。<br>一旦代工月營收占比超過 <b>40%</b>，團隊就會退回接案工作室的模式——這是本計畫最重要的營運紅線。
+    </div>
+
+    <div class="sub">完整評分表</div>
+    <div class="twrap rv">
+      <table id="scoreTbl">
+        <thead>
+          <tr>
+            <th class="n" style="width:36px">#</th><th style="min-width:220px">產品線</th><th>分類</th>
+            <th class="n">現金流</th><th class="n">毛利</th><th class="n">資產</th><th class="n">交付</th><th class="n">風險</th>
+            <th class="n">加權分</th><th>梯隊</th><th>啟動</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="name">視覺風格規範、前置自查工具</td><td>配套風控</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n" style="color:#b9b6ff">4.70</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">2</td><td class="name">劇組 B 端生產工具包</td><td>精品影視</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n" style="color:#b9b6ff">4.55</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">3</td><td class="name">顧問陪跑包</td><td>課程＆陪跑</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="color:#b9b6ff">4.20</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">4</td><td class="name">專業進階班</td><td>課程＆陪跑</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n" style="color:#b9b6ff">4.00</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">5</td><td class="name">公開入門引流課程</td><td>課程＆陪跑</td><td class="n">5</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">4</td><td class="n" style="color:#b9b6ff">3.85</td><td><span class="tag p0">P0</span></td><td>M1–M3</td></tr>
+          <tr><td class="n">6</td><td class="name">IP 衍生自動化內容</td><td>IP 生態</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">3.80</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">7</td><td class="name">IP 周邊自動化開發</td><td>IP 生態</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">4</td><td class="n">3.55</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">8</td><td class="name">數位人直播系統＋代營運</td><td>數位人</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3.50</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">9</td><td class="name">原創虛擬人物 IP 營運</td><td>IP 生態</td><td class="n">2</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">3.45</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">10</td><td class="name">數位分身授權、動作庫定製</td><td>數位人</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">2</td><td class="n">3</td><td class="n">3.45</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">11</td><td class="name">品牌商業內容代工</td><td>垂直應用</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">3.40</td><td><span class="tag p1">P1</span></td><td>M4–M9</td></tr>
+          <tr><td class="n">12</td><td class="name">海外選題／在地化／多語代工</td><td>出海</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3.20</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">13</td><td class="name">萌寵配套 AI 服務</td><td>垂直應用</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3.00</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">14</td><td class="name">命理輔助工具、民俗內容</td><td>垂直應用</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">3.00</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">15</td><td class="name">人格對話套件、互動劇本包</td><td>機器人</td><td class="n">1</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">3.00</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">16</td><td class="name">合規 AI 精品短劇、連續影集</td><td>精品影視</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">2.75</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+          <tr><td class="n">17</td><td class="name">互動影游／VR 沉浸劇、文旅虛擬劇</td><td>精品影視</td><td class="n">1</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">3</td><td class="n">2.30</td><td><span class="tag p2">P2</span></td><td>M10+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">← 表格可左右滑動</div>
+  </div>
+</section>
+
+<!-- ================= 05 七大主線 ================= -->
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>七大主線：每一條的內容、邊界與前置條件</h2>
+        <p class="lede">原規劃的細項整理成可閱讀的規格。每條線都標了「什麼時候做」與「不能越過的界」，避免執行時各自解讀。</p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div class="line-row">
+        <div class="lr-id">3.1</div>
+        <div class="lr-body">
+          <h3>AI 真人劇／精品劇與影集</h3>
+          <p>合規精品微短劇、連續影集：正版 IP、原創劇本、可溯源素材，走備案精品路線。海外版做多語配音與在地化改編（東南亞、華人圈、歐美）。年代、鄉土、懸疑等在地題材建立可複用的場景與人物資產庫。</p>
+          <p class="sub2">影游與 VR</p>
+          <p>手機端輕量互動影游（分支短劇、戀愛／懸疑解謎、可內置付費章節）；中高階 VR 沉浸劇（定點觀看／自由走動）供展覽、文旅、商業空間定製；虛擬棚配套做 Previs、數位替身走位、LED 棚實時合成。</p>
+          <p class="sub2">劇組 B 端工具包</p>
+          <p>AI 分鏡、台詞潤色、人物卡、服裝道具設定圖；多版本試片與預告自動剪輯；配音、專屬聲線（授權範圍內）、多語配音與口型對齊。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · M10+</span><span class="tag">工具包為 P0</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.2</div>
+        <div class="lr-body">
+          <h3>IP 授權生態</h3>
+          <p>虛擬人物 IP 營運：固定人設、統一畫風、專屬聲線、人物設定手冊；授權分級為短劇使用權、直播形象權、周邊商品化權、海外改編權。衍生內容自動生產：角色日常短動畫、條漫、社群貼文、語音故事、有聲書。周邊自動化：立繪、Q 版、商品圖、動態表情包、貼圖、桌布。</p>
+          <p class="sub2">人格引擎與會員</p>
+          <p>單一 IP 具備固定記憶、性格、語氣，可同時接入直播、對話機器人、有聲故事、遊戲 NPC；季節化內容與粉絲工具（角色對話、客製短篇、生成合照、限定立繪）。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p1">P1 · M4–M9</span><span class="tag">需資產庫先到位</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.3</div>
+        <div class="lr-body">
+          <h3>課程開發與陪跑</h3>
+          <p>三層結構：引流層（AI 短劇基礎、提示詞、數位人入門、剪輯流程）→ 利潤層（精品 AI 影視、畫面一致性、影游製作、出海短劇、合規與版權，實作坊帶學員跑完整支作品）→ 高單價層（流程搭建、風險審查、美學規範、海外選題、專案審稿與風格驗收）。</p>
+          <p class="sub2">垂直應用課程</p>
+          <p>數位人直播營運、AI 寵物影像、AI 命理內容、商業圖文影片生產流程。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p0">P0 · M1–M3</span><span class="tag">獲客成本，不是利潤線</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.4</div>
+        <div class="lr-body">
+          <h3>生活與商業垂直應用</h3>
+          <p><b>萌寵</b>：症狀初篩助手、健康紀錄、皮膚問題圖片辨識；寵物數位形象（動畫短片、寫真、紀念影片）；知識客服與養護手冊生成；獸醫診所線上初診＋轉診引導。</p>
+          <p class="bound">邊界：定位「資訊參考與分流工具」，不做診斷結論、不替代獸醫。</p>
+          <p><b>命理與民俗</b>：排盤、問答整理、解說文稿、客戶報告；民俗題材短劇與圖文（文化敘事，不做吉凶保證）；命理主題數位人做知識解說與科普。</p>
+          <p class="bound">邊界：不做保證式預言、不做醫療與投資建議、避免誘導性付費。</p>
+          <p><b>品牌代工</b>：品牌短影片、廣告劇、互動影游、虛擬代言人；直播腳本、行銷圖文、產品動畫、商品展示。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · M10+</span><span class="tag warn">醫療／宣傳邊界</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.5</div>
+        <div class="lr-body">
+          <h3>數位人與實時直播</h3>
+          <p>直播系統與代營運：常駐主播（帶貨、知識、陪伴、命理／寵物），實時口型表情手勢同步，AI 自動回覆留言。授權數位分身：KOL、藝人、企業主授權，明確使用範圍與輸出前審核。動作庫定製：武打、舞蹈、民俗儀式動作、運動教學動畫包。虛擬活動：線上發布會、虛擬展攤、角色見面會。24 小時輪播：多頻道排班、腳本自動更新、精華自動剪成短影音。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p1">P1 · M4–M9</span><span class="tag">先做代營運再賣系統</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.6</div>
+        <div class="lr-body">
+          <h3>機器人與機器寵物</h3>
+          <p>可換人格對話引擎套件：多 IP 性格切換、情境劇本包（睡前故事、互動遊戲、情緒安撫）。遠端內容更新：OTA 更新故事包、台詞、聲音、互動玩法；家長後台與內容分級。商業導覽機器人：展場、博物館、店面的導覽劇本、多語解說、互動小劇情。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · M10+</span><span class="tag">需要硬體夥伴</span></div>
+      </div>
+
+      <div class="line-row">
+        <div class="lr-id">3.7</div>
+        <div class="lr-body">
+          <h3>海外出海專線</h3>
+          <p>市場前置選題（各地熱度、平台規則、題材避坑清單）→ 在地化改編（文化習慣與價值觀）→ 多語全鏈代工（翻譯改寫、在地配音、口型對齊、封面、預告、標題與投放素材）→ 合規協助（海外版權登記、當地平台備案）→ 反向引進（代理海外小 IP，改編成短劇／影游）。</p>
+        </div>
+        <div class="lr-meta"><span class="tag p2">P2 · 需先定義主場</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 交叉組合 ================= -->
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">06</div>
+      <div>
+        <h2>交叉組合：把單項包成買方聽得懂的方案</h2>
+        <p class="lede">單賣工具很難賣，單賣代工只能比價。六個組合是「用一個故事賣三個能力」的包裝方式，並標示首年是否推出。</p>
+      </div>
+    </div>
+
+    <div class="combo rv">
+      <div class="combo-row"><div class="cl">A</div><div><b>精品短劇代工包</b><span>影視團隊 ＋ 風格規範 ＋ 審查自檢</span></div><div class="cs">平台、製片方</div><div><span class="tag p0">首年主力</span></div></div>
+      <div class="combo-row"><div class="cl">B</div><div><b>IP 全授權包</b><span>角色人格 ＋ 數位人直播 ＋ 貼圖周邊</span></div><div class="cs">品牌、直播商</div><div><span class="tag p2">第二年</span></div></div>
+      <div class="combo-row"><div class="cl">C</div><div><b>文旅沉浸專案</b><span>影游引擎 ＋ VR 場景 ＋ 劇本</span></div><div class="cs">園區、博物館</div><div><span class="tag p2">第三年</span></div></div>
+      <div class="combo-row"><div class="cl">D</div><div><b>團隊孵化計畫</b><span>課程 ＋ 陪跑顧問 ＋ 資產素材庫</span></div><div class="cs">新切入團隊</div><div><span class="tag p0">首年主力</span></div></div>
+      <div class="combo-row"><div class="cl">E</div><div><b>獸醫診所配套</b><span>寵物輔助系統 ＋ 寵物數位影像</span></div><div class="cs">獸醫、寵物品牌</div><div><span class="tag p2">第二年</span></div></div>
+      <div class="combo-row"><div class="cl">F</div><div><b>出海發行包</b><span>多語配音 ＋ 在地改編 ＋ 投放素材</span></div><div class="cs">出海團隊、海外平台</div><div><span class="tag p2">第二年</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 落地節奏 ================= -->
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">07</div>
+      <div>
+        <h2>落地節奏：三梯隊，各有退場條件</h2>
+        <p class="lede">梯隊不是時間表，是資源順序。每梯都有「什麼時候該往下走」的判準，避免第一梯還沒站穩就開第二梯。</p>
+      </div>
+    </div>
+
+    <div class="tiers rv">
+      <div class="tier">
+        <div class="k">第一梯</div>
+        <h3>快速落地、驗證市場</h3>
+        <div class="when">0–6 個月 · 先拿現金流</div>
+        <ul>
+          <li><span class="m">01</span><span>劇組工具包（Studio Kit）</span></li>
+          <li><span class="m">02</span><span>視覺風格規範＋審查顧問</span></li>
+          <li><span class="m">03</span><span>公開入門課程（獲客）</span></li>
+          <li><span class="m">04</span><span>IP 素材代工（P1，M4 起）</span></li>
+          <li><span class="m">05</span><span>數位人直播代營運（P1）</span></li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="k">第二梯</div>
+        <h3>積累資產、拉高毛利</h3>
+        <div class="when">6–18 個月 · 訂閱占比 ≥ 15%</div>
+        <ul>
+          <li><span class="m">01</span><span>原創 IP 開發與授權</span></li>
+          <li><span class="m">02</span><span>海外短劇代工（多語包）</span></li>
+          <li><span class="m">03</span><span>寵物內容服務</span></li>
+          <li><span class="m">04</span><span>專業進階班＋陪跑放大</span></li>
+          <li><span class="m">05</span><span>品牌年度代工合約</span></li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="k">第三梯</div>
+        <h3>長期重資產</h3>
+        <div class="when">18 個月以上 · 另立專案融資</div>
+        <ul>
+          <li><span class="m">01</span><span>VR 影游與文旅沉浸</span></li>
+          <li><span class="m">02</span><span>機器人內容 SDK</span></li>
+          <li><span class="m">03</span><span>自有精品劇與影集</span></li>
+          <li><span class="m">04</span><span>專屬動作資產庫</span></li>
+          <li><span class="m">05</span><span>互動影游發行</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">進場判準</div>
+    <div class="grid g3 rv">
+      <div class="card"><div class="k">第一梯 → 第二梯</div><p>訂閱客戶 ≥ 10 家、月營收 ≥ 35 萬、且規範案交付週期 ≤ 3 週。沒達到就先修交付，不加新線。</p></div>
+      <div class="card"><div class="k">第二梯 → 第三梯</div><p>訂閱占營收 ≥ 20%、IP 授權有第一筆收入、且團隊有專職 PM。否則重資產會吃掉現金流。</p></div>
+      <div class="card"><div class="k">任何時候的煞車</div><p>代工占月營收 &gt; 40% 連續兩個月，即暫停新接案，把人力拉回產品與資產。</p></div>
+    </div>
+
+    <div class="sub">前 90 天</div>
+    <div class="twrap rv">
+      <table>
+        <thead><tr><th style="width:110px">週次</th><th style="min-width:300px">行動</th><th>完成定義</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">W1–W2</td><td class="name">敲定市場口徑與品牌掛載；四類合約模板</td><td>四份文件可寄出</td></tr>
+          <tr><td class="mono">W3–W4</td><td class="name">報價表與交付清單定稿；選 3 家種子客戶</td><td>3 家口頭同意、1 家簽約</td></tr>
+          <tr><td class="mono">W5–W8</td><td class="name">用真實專案跑完「建案 → 規範書 → 資產入庫」</td><td>一份 8–12 頁規範書交付並簽認</td></tr>
+          <tr><td class="mono">W9–W10</td><td class="name">連續性檢查 v1（規則型）上線內測</td><td>3 支實片、檢出率 ≥ 80%</td></tr>
+          <tr><td class="mono">W11–W12</td><td class="name">第一份審查自查報告送客戶／平台</td><td>報告被實際使用、無退回</td></tr>
+          <tr><td class="mono">W13</td><td class="name">覆盤定價、交付工時、重工率</td><td>一頁覆盤＋下一季目標</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
